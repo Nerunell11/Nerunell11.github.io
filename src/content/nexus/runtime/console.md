@@ -35,19 +35,7 @@ flowchart TD
 
 要求は 128 未満、応答は 128 以上の番号で区別します。メッセージは 1 バイトの種類、4 バイトの長さ(リトルエンディアン)、本体の順に並べた単純な枠です。現在の本体は UTF-8 の文字列ですが、バイナリも通せる枠にしてあり、telnet でも確認できます。
 
-```cpp
-// Engine/Runtime/Include/Nexus/Runtime/RemoteConsole.h
-    enum class RemoteMessage : u8
-    {
-        kExecuteCommand = 1, // payload: command line text
-        kRequestStats   = 2, // payload: empty
-        kRequestProfile = 3, // payload: empty
-
-        kCommandOutput  = 128, // payload: console output produced by the command
-        kStatsSnapshot  = 129, // payload: "name=current,avg" per line
-        kProfileSnapshot = 130, // payload: profiler summary text
-    };
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 329" src="/slides/code-nexus-runtime-console-1/index.html" loading="lazy" title="リモートコンソールのメッセージ種類を定義するコード"></iframe>
 
 枠の組み立てと解釈はソケットから切り離してあり、一部しか届いていないバッファは「まだ足りない」として扱います(位置を進めません)。ゲーム側は `Poll` をフレームに 1 回呼び、接続の受け付け、要求の読み取り、応答の書き込みをします。アプリは `SetExtraProfileText` で、描画パスごとの GPU 時間のような文字列をプロファイルの応答に足せます。
 

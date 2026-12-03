@@ -30,29 +30,13 @@ flowchart TD
 
 最小の使い方は、ヘッダのコメントにあります。
 
-```cpp
-// Engine/Renderer/Include/Nexus/Renderer/RenderGraph.h
-//   graph.Reset();
-//   graph.AddPass(
-//       "Scene",
-//       [&](nx::RenderGraph::PassBuilder& b)
-//       { b.WriteBackbuffer(nx::rhi::LoadOp::kClear, clearColor); },
-//       [&](nx::RenderGraph::PassContext& ctx)
-//       { ctx.cmd.SetPipeline(...); ctx.cmd.Draw(...); });
-//   graph.Execute(*swapchain);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-nexus-renderer-render-graph-1/index.html" loading="lazy" title="レンダーグラフの最小の使い方のコード"></iframe>
 
 ### GPU 時間の計測
 
 パス `i` はタイムスタンプのスロット `2i` と `2i+1` を使います。`Execute` はパスの前後で `WriteTimestamp` を呼びます。結果は次のフレームの `BeginFrame` のあとに読み戻すので、表示は数フレーム遅れます。
 
-```cpp
-// Engine/Renderer/Src/RenderGraph.cpp
-            const u64 begin = ticks[2 * i];
-            const u64 end   = ticks[2 * i + 1];
-            // Unwritten/unavailable slots read back as 0; skip those (report 0 ms).
-            const f64 ms = (end > begin) ? (static_cast<f64>(end - begin) * periodNs) / 1.0e6 : 0.0;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 163" src="/slides/code-nexus-renderer-render-graph-2/index.html" loading="lazy" title="パスごとの GPU 時間をミリ秒にするコード"></iframe>
 
 `periodNs` は 1 チックのナノ秒です。ミリ秒にするため `1.0e6` で割ります。バックエンドのクエリスロットが全パスの分に足りないときは、計測自体を行いません。タイムスタンプに対応しないバックエンドでは、結果は空です。
 

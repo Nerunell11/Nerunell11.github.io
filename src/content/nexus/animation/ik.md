@@ -10,19 +10,7 @@ x=\operatorname{clamp}\left(\frac{L_1^2+d^2-L_2^2}{2d},-L_1,L_1\right),\quad h=\
 
 `$L_1,L_2$` は骨の長さ、`$d$` は制限した目標距離、`$x$` と `$h$` は投影距離と高さです。
 
-```cpp
-// Engine/Animation/Src/TwoBoneIk.cpp
-            const f32 upperSq = upperLength * upperLength;
-            const f32 lowerSq = lowerLength * lowerLength;
-            const f32 solveSq = solveDistance * solveDistance;
-            const f32 projectedDistance =
-                Clamp((upperSq + solveSq - lowerSq) / (2.0f * solveDistance),
-                      -upperLength, upperLength);
-            const f32 heightSq = Max(upperSq - (projectedDistance * projectedDistance),
-                                     0.0f);
-            desiredMid = root + (targetDir * projectedDistance) +
-                         (bendDir * Sqrt(heightSq));
-```
+<iframe class="code-step" style="aspect-ratio: 760 / 329" src="/slides/code-nexus-animation-ik-1/index.html" loading="lazy" title="2 本の骨の IK で中間関節の位置を求めるコード"></iframe>
 
 ### 関節列の反復
 

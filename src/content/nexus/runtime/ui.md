@@ -19,15 +19,7 @@ m_{\text{grow},\,i} = r \cdot \frac{w_i}{\sum_j w_j}
 
 `A` は余白を除いた並べる方向の長さ、`m_i` は固定または内容で決まるノードの長さ、`g` はすき間、`n` は子の数、`w` は `flexGrow` です。`flexGrow` を持つ子が 1 つでもあれば、残りは使い切るので、`justify` による寄せは働きません。
 
-```cpp
-// Engine/Runtime/Src/UiLayout.cpp
-            if (node.flexGrow > 0.0f && totalGrow > 0.0f)
-            {
-                return remainingMain * (node.flexGrow / totalGrow);
-            }
-
-            return MainFromSize(MeasureContentSize(nodes, index), parentDirection);
-```
+<iframe class="code-step" style="aspect-ratio: 740 / 253" src="/slides/code-nexus-runtime-ui-1/index.html" loading="lazy" title="ノードの主軸方向の長さを決めるコード"></iframe>
 
 ### 補間と座標変換
 
@@ -41,15 +33,7 @@ v = (1-e)\,v_0 + e\,v_1,\qquad e = \begin{cases} t/T & \text{(曲線なし)} \\ 
 
 `WorldToScreen` は、ワールド座標に view-projection 行列を掛け、`w` が 0 以下(カメラの後ろ)なら失敗を返します。成功すると、正規化デバイス座標から画面のピクセルに直します。Y は上下を反転します。
 
-```cpp
-// Engine/Runtime/Src/UiAnim.cpp
-        const f32 invW = 1.0f / clip.w;
-        const f32 ndcX = clip.x * invW;
-        const f32 ndcY = clip.y * invW;
-
-        outScreen.x = ((ndcX * 0.5f) + 0.5f) * screenSize.x;
-        outScreen.y = (1.0f - ((ndcY * 0.5f) + 0.5f)) * screenSize.y;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 253" src="/slides/code-nexus-runtime-ui-2/index.html" loading="lazy" title="ワールド座標を画面座標に直すコード"></iframe>
 
 ### 限界
 

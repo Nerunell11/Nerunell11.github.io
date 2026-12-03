@@ -13,19 +13,7 @@ s_{n} = f(\cdots f(f(s_{\text{auth}},\, i_{k+1}),\, i_{k+2}) \cdots,\, i_{n})
 
 `f` は 1 ステップの更新関数、`s_auth` はサーバから届いた状態、`i` は入力です。予測が合っていれば `s_n` は再調整前の予測と同じになり、画面上の補正は出ません。更新関数 `f` はクライアントとサーバで同じものを使い、入力と状態だけで決まる純関数にする約束です。
 
-```cpp
-// Engine/Network/Src/Prediction.cpp
-        // Rebuild the prediction from the authoritative state by replaying the inputs the server
-        // has not yet acknowledged. If the prediction was correct, this reproduces it exactly.
-        m_predicted = authoritative;
-        if (m_sim != nullptr)
-        {
-            for (usize i = 0; i < m_pending.Size(); ++i)
-            {
-                m_predicted = m_sim(m_predicted, m_pending[i], m_user);
-            }
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 329" src="/slides/code-nexus-network-prediction-1/index.html" loading="lazy" title="予測を作り直すコード"></iframe>
 
 ### 他者の状態: 補間
 
@@ -37,17 +25,7 @@ s_{n} = f(\cdots f(f(s_{\text{auth}},\, i_{k+1}),\, i_{k+2}) \cdots,\, i_{n})
 \alpha = \frac{t - t_0}{t_1 - t_0},\quad \text{state} = (1-\alpha)\,a + \alpha\,b
 ```
 
-```cpp
-// Engine/Network/Src/Prediction.cpp
-                const f32 span = t1 - t0;
-                const f32 alpha = span > 0.0f ? (renderTick - t0) / span : 0.0f;
-                const PredictedState& a = m_snapshots[i].state;
-                const PredictedState& b = m_snapshots[i + 1].state;
-                PredictedState out;
-                out.position = Lerp(a.position, b.position, alpha);
-                out.velocity = Lerp(a.velocity, b.velocity, alpha);
-                return out;
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 291" src="/slides/code-nexus-network-prediction-2/index.html" loading="lazy" title="スナップショットを補間するコード"></iframe>
 
 ### 設計判断
 

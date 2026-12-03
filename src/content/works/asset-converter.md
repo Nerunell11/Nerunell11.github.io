@@ -85,23 +85,7 @@ flowchart TD
 
 縮小の前にリニアへ変換してアルファを掛け、縮小の後で元に戻している部分です。
 
-```cpp
-// src/core/image/TextureConverter.cpp
-FloatPixel ReadPremultiplied(const ImageData& image, uint32_t x, uint32_t y, bool srgb) {
-    const size_t at = (static_cast<size_t>(y) * image.width + x) * 4;
-    const double alpha = static_cast<double>(image.pixels[at + 3]) / 255.0;
-    const auto colour = [&](size_t channel) {
-        const double encoded = static_cast<double>(image.pixels[at + channel]) / 255.0;
-        return (srgb ? SrgbToLinear(encoded) : encoded) * alpha;
-    };
-    return FloatPixel{colour(0), colour(1), colour(2), alpha};
-}
-// ... Lanczos フィルタ処理 ...
-const auto straight = [&](double premultiplied) {
-    const double linear = std::clamp(premultiplied * inverseAlpha, 0.0, 1.0);
-    return ToByte(srgb ? LinearToSrgb(linear) : linear);
-};
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 405" src="/slides/code-asset-converter-1/index.html" loading="lazy" title="縮小の前後でリニア変換とアルファを扱うコード"></iframe>
 
 ### ファイルサイズと VRAM を分けて表示する
 
@@ -165,32 +149,7 @@ ZIP を採用すると deflate の実装か zlib の導入が必要になりま�
 
 ヘッダと TOC の1件分の定義です。サイズは `static_assert` で固定しています。
 
-```cpp
-// src/runtime/AcpkReader.h
-#pragma pack(push, 1)
-struct Header {
-    uint32_t magic;
-    uint32_t version;
-    uint32_t flags;
-    uint32_t entryCount;
-    uint64_t tocOffset;
-    uint64_t stringOffset;
-};
-struct EntryRecord {
-    uint64_t pathHash;
-    uint32_t pathOffset;
-    uint32_t pathLength;
-    uint64_t dataOffset;
-    uint64_t rawSize;
-    uint64_t compressedSize;
-    uint16_t algorithm;
-    uint16_t reserved;
-    uint32_t crc32;
-};
-#pragma pack(pop)
-static_assert(sizeof(Header) == 32);
-static_assert(sizeof(EntryRecord) == 48);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 576" src="/slides/code-asset-converter-2/index.html" loading="lazy" title="アーカイブのヘッダと TOC 1 件分の定義"></iframe>
 
 すでに圧縮済みのエントリ（PNG や BC 圧縮済みの DDS）は、自動で無圧縮格納に落とします。二重に圧縮しても縮まないためです。圧縮方式は XPRESS_HUFF（高速）と LZMS（約25%小さい代わりに30倍遅い）から選べます。
 
@@ -204,48 +163,13 @@ static_assert(sizeof(EntryRecord) == 48);
 
 属性ビットを見てアルファの扱いを決めている部分です。
 
-```cpp
-// src/core/image/WicIO.cpp
-// Bits 0-3 are the attribute bits per pixel. A 32-bit file that declares 0 of them is BGRX:
-// the fourth byte carries nothing.
-const bool hasAlphaChannel =
-    bytesPerPixel == 4 && (descriptor & 0x0F) != 0;
-// ...
-out[0] = pixel[2];
-out[1] = pixel[1];
-out[2] = pixel[0];
-out[3] = hasAlphaChannel ? pixel[3] : 255;
-
-if (bytesPerPixel == 4 && !hasAlphaChannel && pixel[3] != 255) {
-    discardedSomething = true;
-}
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 386" src="/slides/code-asset-converter-3/index.html" loading="lazy" title="TGA の属性ビットからアルファの扱いを決めるコード"></iframe>
 
 **アセットではないファイル** — 0バイトのファイルと Git LFS のポインタは、変換に渡す前に弾いて理由を出します。どちらもゲームのリポジトリでは日常的に出てきます（中断したダウンロード、`git lfs pull` 前のクローン）。そのままデコーダに渡すと WIC は「コンポーネントが見つかりません」と答えます。事実ではないうえ、コーデックを探しに行かせてしまいます。
 
 変換の前に、空のファイルと LFS のポインタを判別している部分です。
 
-```cpp
-// src/core/Convert.cpp
-const auto size = std::filesystem::file_size(path, ec);
-if (ec) {
-    return {};
-}
-if (size == 0) {
-    return "ファイルが空です (0 バイト)。ダウンロードや書き出しが中断した可能性があります";
-}
-if (size > 1024) {
-    return {};
-}
-
-std::ifstream file(path, std::ios::binary);
-std::array<char, 64> head{};
-file.read(head.data(), static_cast<std::streamsize>(head.size()));
-const std::string_view prefix(head.data(), static_cast<size_t>(file.gcount()));
-if (prefix.starts_with("version https://git-lfs.github.com/spec/")) {
-    return "Git LFS のポインタファイルです。`git lfs pull` で実体を取得してください";
-}
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 481" src="/slides/code-asset-converter-4/index.html" loading="lazy" title="空のファイルと LFS ポインタを変換前に弾くコード"></iframe>
 
 **読み取り専用のファイルは消さない** — 「元ファイルを置換」で拡張子が変わる場合は元を削除しますが、読み取り専用のものは残します。Perforce や OneDrive はチェックアウトするまでアセットを読み取り専用にするので、これを「触るな」の明示的な印として扱っています。
 

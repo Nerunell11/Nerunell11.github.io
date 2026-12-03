@@ -6,16 +6,7 @@ OS のウィンドウを作り、メッセージを処理して、入力と大�
 
 `PumpEvents` は、メッセージを処理したあとに `GetClientRect` で大きさを問い合わせます。最小化の状態で起動されると、`WM_SIZE` がまだ届いていないのに、実際の領域がすでに 0×0 になっていることがあります。このとき作成時の大きさを返し続けないためです。
 
-```cpp
-// Engine/Platform/Src/Win32/Win32Window.cpp
-        const HWND hwnd = static_cast<HWND>(m_handle);
-        RECT clientRect{};
-        if (hwnd != nullptr && GetClientRect(hwnd, &clientRect) != FALSE)
-        {
-            m_width = static_cast<u32>(std::max<LONG>(0, clientRect.right - clientRect.left));
-            m_height = static_cast<u32>(std::max<LONG>(0, clientRect.bottom - clientRect.top));
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 272" src="/slides/code-nexus-platform-window-1/index.html" loading="lazy" title="クライアント領域の大きさを読み直すコード"></iframe>
 
 `WaitForEvents` は、メッセージが来るか指定時間(既定 16 ミリ秒)が過ぎるまで待ちます。メッセージの処理はしません。最小化中のアプリが CPU を使い切らずに、メッセージだけを待つ用途です。
 

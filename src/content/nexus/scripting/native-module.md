@@ -13,22 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Scripting/Include/Nexus/Scripting/GameModuleApi.h
-    struct NxGameState
-    {
-        float time;
-        int   counter;
-        float positions[64];
-        int   entityCount;
-    };
-
-    struct NxGameModule
-    {
-        int (*abiVersion)(void);
-        void (*init)(struct NxGameState* state);
-        void (*update)(struct NxGameState* state, float dt);
-        void (*shutdown)(struct NxGameState* state);
-        const char* (*name)(void);
-    };
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 443" src="/slides/code-nexus-scripting-native-module-1/index.html" loading="lazy" title="ゲームモジュールの状態と関数表を定義するコード"></iframe>

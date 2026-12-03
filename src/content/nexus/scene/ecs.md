@@ -39,26 +39,11 @@ Archetype *-- Chunk : 所有
 
 チャンクの容量は、まずエンティティ ID だけで 16 KB を埋めた行数から始め、すべての列を含めたレイアウトが 16 KB に収まるまで 1 行ずつ減らして決めます。
 
-```cpp
-// Engine/Scene/Src/World.cpp
-usize capacity = kChunkSize / sizeof(Entity);
-while (capacity > 0 && LayoutBytesForCapacity(archetype->columns, capacity) > kChunkSize)
-{
-    --capacity;
-}
-NX_ASSERT(capacity > 0, "ECS component set does not fit in a 16KB chunk");
-archetype->capacity = capacity == 0 ? 1 : capacity;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 220" src="/slides/code-nexus-scene-ecs-1/index.html" loading="lazy" title="Engine/Scene/Src/World.cpp のコード"></iframe>
 
 走査の基本形は `ForEachChunk` です。チャンク 1 個につきコールバックを 1 回呼び、エンティティ配列と各コンポーネントの配列ポインタを渡します。`ForEachChunkParallel` は、チャンク 1 個をジョブ 1 個として投入し、全部終わるまで待ちます。
 
-```cpp
-// Engine/Scene/Include/Nexus/Scene/World.h
-handles.Push(jobs.Submit([&, archetype, chunk]() {
-    fn(chunk->entities, chunk->count,
-       ComponentArray<Ts>(*chunk, *archetype)...);
-}));
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 163" src="/slides/code-nexus-scene-ecs-2/index.html" loading="lazy" title="Engine/Scene/Include/Nexus/Scene/World.h のコード"></iframe>
 
 `ForEachChunkParallel` のコールバックは複数のスレッドで同時に動きます。そのため、次の 3 つがヘッダのコメントで求められています。
 

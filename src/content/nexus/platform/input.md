@@ -13,20 +13,7 @@
 
 同じ状態への設定(すでに押されているキーをもう一度押す、など)では、「押された瞬間」のフラグを立てません。
 
-```cpp
-// Engine/Platform/Src/Input.cpp
-        const bool wasDown = m_keyDown[index];
-        if (wasDown == isDown)
-        {
-            return;
-        }
-
-        m_keyDown[index] = isDown;
-        if (isDown)
-        {
-            m_keyPressed[index] = true;
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 348" src="/slides/code-nexus-platform-input-1/index.html" loading="lazy" title="キーの押下状態を更新するコード"></iframe>
 
 文字入力は 1 フレームに 32 文字までで、あふれると `CharOverflowed` が立ちます。`InputState` はフレーム末の状態だけを持つので、フレーム内の順序や座標が要る用途には、`Window` の順序つきイベントキューを使います(別ページの「ウィンドウ」で扱います)。
 

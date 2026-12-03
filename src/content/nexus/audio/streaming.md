@@ -11,20 +11,6 @@ flowchart TD
 
 ミキサは連続領域を取得してまとめて合成するため、サンプルごとの仮想呼び出しは起きません。先読みが追いつかない場合、残りは無音のままにします。終端にも達していればボイスを停止します。
 
-```cpp
-// Engine/Audio/Src/AudioMixer.cpp
-            const f32* block = nullptr;
-            u32 blockFrames = 0;
-            if (!pump.PeekBlock(block, blockFrames))
-            {
-                // 先読みが追いつかない(アンダーラン)。残りは無音のままにして、
-                // 終端に達しているならボイスを止める。
-                if (pump.IsEnded())
-                {
-                    voice.active = false;
-                }
-                return;
-            }
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 367" src="/slides/code-nexus-audio-streaming-1/index.html" loading="lazy" title="先読みが追いつかないときの処理のコード"></iframe>
 
 実装があるのは WAV だけです。Vorbis や Opus のような圧縮コーデックは、追加する前に ADR 004 の方針を見直すと決めています。

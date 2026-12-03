@@ -20,27 +20,11 @@ classDiagram
 
 公開されているのは `IDevice`、`ICommandList`、`ISwapchain` と、リソースを指すハンドル (`BufferHandle`、`TextureHandle`、`PipelineHandle`、`AccelStructHandle`) です。フレームの流れは、`BeginFrame`、`FrameCommandList()`、`EndFrame` です。
 
-```cpp
-// Engine/RHI/Include/Nexus/RHI/Device.h
-virtual Result<void, RHIError> BeginFrame(ISwapchain& swapchain) = 0;
-
-// Valid between a successful BeginFrame() and EndFrame().
-virtual ICommandList& FrameCommandList() = 0;
-
-// Submits the frame command list and presents.
-virtual Result<void, RHIError> EndFrame(ISwapchain& swapchain) = 0;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 272" src="/slides/code-nexus-rhi-thin-abstraction-1/index.html" loading="lazy" title="フレームの流れを表すデバイスの関数のコード"></iframe>
 
 薄い、といっても、重複をなくす処理は入っています。同じ内容のパイプラインを作ると、同じハンドルが返り、内部の参照カウントが増えます。
 
-```cpp
-// Engine/RHI/Include/Nexus/RHI/Device.h
-// Pipelines are deduplicated through a hash cache (design 03 section 1):
-// creating an identical desc returns the same handle with an incremented
-// internal refcount; DestroyPipeline releases one reference.
-virtual Result<PipelineHandle, RHIError>
-CreateGraphicsPipeline(const GraphicsPipelineDesc& desc) = 0;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 234" src="/slides/code-nexus-rhi-thin-abstraction-2/index.html" loading="lazy" title="パイプラインの重複をなくす作成関数のコード"></iframe>
 
 定数やライトのデータは、専用の定数バッファ API ではなく、バインドレスなストレージバッファで渡します。バッファに振られた番号を、128 バイトのプッシュ定数に入れて、シェーダが配列から引きます (ADR 009)。
 

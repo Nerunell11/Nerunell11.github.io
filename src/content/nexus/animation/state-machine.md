@@ -4,19 +4,7 @@
 
 現在の状態からトリガーに一致する最初の遷移を開始します。遷移中は両方のクリップの時間を進め、経過時間をブレンド時間で割った重みで補間します。ブレンド時間が 0 以下なら重みは直ちに 1 です。
 
-```cpp
-// Engine/Animation/Src/AnimationStateMachine.cpp
-        const f32 blendDuration = Max(m_activeTransition.blendDuration, 0.0f);
-        const f32 weight = (blendDuration <= 0.0f)
-                               ? 1.0f
-                               : Saturate(m_transitionTime / blendDuration);
-
-        Pose fromPose;
-        Pose toPose;
-        SampleStateClip(fromState, m_fromTime, fromPose);
-        SampleStateClip(toState, m_toTime, toPose);
-        BlendPoses(fromPose, toPose, weight, outPose);
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 329" src="/slides/code-nexus-animation-state-machine-1/index.html" loading="lazy" title="遷移中の 2 つのクリップを補間するコード"></iframe>
 
 ```mermaid
 flowchart TD

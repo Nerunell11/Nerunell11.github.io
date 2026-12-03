@@ -32,15 +32,7 @@ a \leftarrow a - \tfrac{1}{f}
 
 `a` は溜めた時間、`f` は設定した頻度です。溜める量は 2 周期分までに制限します。送信後の余りが 1 周期以上に残るとき(2 周期以上止まったとき)は 0 に捨てます。余りを持ち越すのは、`Δt` が周期で割り切れない場合に平均の送信レートが下がるのを避けるためで、捨てるのは停止後にパケットがまとめて飛ぶのを避けるためです。ソースのコメントに、144 Hz で呼ぶと 30 Hz でなく 28.8 Hz になる例が書かれています。
 
-```cpp
-// Engine/Network/Src/Session/NetworkSession.cpp
-                m_snapshotAccumulator =
-                    deltaDue ? m_snapshotAccumulator - snapshotInterval : 0.0f;
-                if (m_snapshotAccumulator < 0.0f || m_snapshotAccumulator >= snapshotInterval)
-                {
-                    m_snapshotAccumulator = 0.0f;
-                }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 253" src="/slides/code-nexus-network-session-1/index.html" loading="lazy" title="スナップショットの送信間隔を管理するコード"></iframe>
 
 ### ロビーとマッチメイキング
 

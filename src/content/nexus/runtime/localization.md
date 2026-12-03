@@ -20,35 +20,13 @@ flowchart TD
     D -->|いいえ| F["? + ハッシュ値を返す"]
 ```
 
-```cpp
-// Engine/Runtime/Src/Localization.cpp
-        if (const char* text = FindString(m_language, key))
-        {
-            return text;
-        }
-
-        if (m_fallbackLanguage != m_language)
-        {
-            if (const char* text = FindString(m_fallbackLanguage, key))
-            {
-                return text;
-            }
-        }
-
-        m_missingBuffer.Assign("?");
-        m_missingBuffer.AppendU64(key.Hash());
-        return m_missingBuffer.CStr();
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 443" src="/slides/code-nexus-runtime-localization-1/index.html" loading="lazy" title="キーから表示文字列を引くコード"></iframe>
 
 ### 使い方
 
 Sandbox の `FrontendDemo` は、日本語と英語の文字列を登録し、英語をフォールバックに、日本語を表示言語にしています。画面に出す文字列はすべてキー(`ui.title`、`ui.start` など)で引きます。設定画面で言語を切り替えると、全画面の文字がすぐに変わります。
 
-```cpp
-// Sandbox/FrontendDemo.cpp
-        m_strings.SetFallbackLanguage(kLanguageEn);
-        m_strings.SetLanguage(kLanguageJa);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 125" src="/slides/code-nexus-runtime-localization-2/index.html" loading="lazy" title="表示言語とフォールバック言語を設定するコード"></iframe>
 
 ### 限界
 

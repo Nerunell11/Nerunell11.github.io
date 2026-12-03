@@ -4,50 +4,11 @@
 
 `GameFlow` は、状態の一覧と、トリガーで遷移する表を持つ平らな状態機械です。状態には入るときと出るときのコールバックを付けられます。`Fire(trigger)` は表を登録順に見て、最初に合った遷移を実行します。遷移元に `-1` を指定すると「どの状態からでも」の意味になります。
 
-```cpp
-// Engine/Runtime/Src/GameFlow.cpp
-    bool GameFlow::Fire(StringId trigger)
-    {
-        for (usize i = 0; i < m_transitions.Size(); ++i)
-        {
-            const Transition& t = m_transitions[i];
-            if (t.trigger != trigger)
-            {
-                continue;
-            }
-            if (t.from != -1 && t.from != m_current)
-            {
-                continue;
-            }
-            // ...
-            m_current = t.to;
-            // ...
-            return true;
-        }
-        return false;
-    }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 519" src="/slides/code-nexus-runtime-screen-flow-1/index.html" loading="lazy" title="トリガーで状態を遷移させるコード"></iframe>
 
 `ScreenStack` は、画面を積む(`Push`)、外す(`Pop`)、置き換える(`Replace`、外してから積む)の 3 操作を持ちます。画面ごとに入ったとき、出たとき、更新のコールバックを渡せます。更新は一番上の画面だけに届きます。ポーズ画面をゲーム画面の上に積めば、下のゲーム画面は積まれたまま止まる、という使い方になります。
 
-```cpp
-// Engine/Runtime/Src/ScreenStack.cpp
-    void ScreenStack::Pop()
-    {
-        if (m_stack.IsEmpty())
-        {
-            return;
-        }
-
-        const ScreenCallbacks callbacks = m_stack[m_stack.Size() - 1u].callbacks;
-        if (callbacks.onExit != nullptr)
-        {
-            callbacks.onExit(callbacks.user);
-        }
-
-        m_stack.Pop();
-    }
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 424" src="/slides/code-nexus-runtime-screen-flow-2/index.html" loading="lazy" title="画面を外すコード"></iframe>
 
 ### Sandbox での使い方
 
@@ -67,19 +28,7 @@ stateDiagram-v2
 
 画面に入るたびに、透明度を 0 から 1 へ 0.35 秒かけて動かします(外すときは 0.2 秒)。この動きには `UiAnim` の `Tween` を使っています。
 
-```cpp
-// Sandbox/FrontendDemo.cpp
-    void FrontendDemo::PushScreen(FrontendScreen screen)
-    {
-        nx::ScreenCallbacks callbacks;
-        m_screens.Push(ScreenId(screen), callbacks);
-        ++m_screenChanges;
-
-        // Every screen entry fades in; the tween is what actually drives the alpha the
-        // renderer reads, rather than an ad-hoc timer in the update loop.
-        m_fade.Start(0.0f, 1.0f, 0.35f);
-    }
-```
+<iframe class="code-step" style="aspect-ratio: 760 / 329" src="/slides/code-nexus-runtime-screen-flow-3/index.html" loading="lazy" title="画面を積んでフェードインを始めるコード"></iframe>
 
 ### 限界
 

@@ -11,11 +11,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Tools/RhiSelfTest/Main.cpp
-    const bool passed = bindlessBufferReuse && storageWrite && storageSample && volume &&
-                        volumeValidation && bgraReadback && patchRegion;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 125" src="/slides/code-nexus-tools-rhi-self-test-1/index.html" loading="lazy" title="RHI 自己検査の合否を集約するコード"></iframe>
 
 ### 実行結果
 

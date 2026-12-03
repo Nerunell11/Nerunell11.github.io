@@ -11,7 +11,7 @@
 
 - 作品ページ: `src/content/works/*.md` (1ファイル = 1作品)。frontmatter のスキーマは `src/content.config.ts`。
 - ページ `src/pages/`、部品 `src/components/`、レイアウト `src/layouts/Base.astro`、
-  文言・スキル `src/data/`、配色・フォント `src/styles/global.css`、画像 `public/images/`、コードの段階表示と発表用スライド `slides/`。
+  文言・スキル `src/data/`、配色・フォント `src/styles/global.css`、画像 `public/images/`、本文に埋め込むコードと発表用スライド `slides/`。
 - `node_modules/` `dist/` `.astro/` `out/` `public/slides/` は生成物。読まない。
 
 ## 何を見るか

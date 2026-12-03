@@ -4,17 +4,7 @@
 
 Seek は目標へ、Flee は目標から離れる方向へ最高速度を向けます。現在速度との差を最大力で制限します。Arrive は目標の近くで希望速度を距離に比例して下げます。Separation は指定半径内の近傍から離れる方向を合成します。
 
-```cpp
-// Engine/AI/Src/Steering.cpp
-        const f32 distance = Sqrt(distanceSq);
-        f32 desiredSpeed = agent.maxSpeed;
-        if (slowRadius > 0.0f && distance < slowRadius)
-        {
-            desiredSpeed = agent.maxSpeed * (distance / slowRadius);
-        }
-
-        return SteeringForce(toTarget * (desiredSpeed / distance), agent);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-nexus-ai-steering-1/index.html" loading="lazy" title="目標に近づくほど減速する力を求めるコード"></iframe>
 
 ### 速度の回避
 

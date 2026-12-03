@@ -19,32 +19,11 @@ s_0 = 0, \qquad s_{c+1} = s_c + n_c
 
 `Build` は 2 回走査します。1 回目でセルごとの点数を数えて累積し、2 回目で添字を散らします。
 
-```cpp
-// Engine/Scene/Src/UniformGrid2D.cpp
-for (usize i = 0; i < count; ++i)
-{
-    ++m_cellStart[static_cast<usize>(CellIndex(positions[i])) + 1u];
-}
-// ...
-m_indices.Resize(count);
-for (usize i = 0; i < count; ++i)
-{
-    const u32 cell = CellIndex(positions[i]);
-    m_indices[m_cellStart[cell]++] = static_cast<u32>(i);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 296" src="/slides/code-nexus-scene-spatial-1/index.html" loading="lazy" title="Engine/Scene/Src/UniformGrid2D.cpp のコード"></iframe>
 
 クエリはセルの範囲を走査し、粗い候補の添字だけをコールバックに渡します。正確な判定は、位置を持っている呼び出し側が行います。範囲外の点は、端のセルに押し込まれるので、入力の添字が失われることはありません。
 
-```cpp
-// Engine/Scene/Include/Nexus/Scene/UniformGrid2D.h
-template<typename Fn>
-void QueryCircle(Vec2 center, f32 radius, Fn&& fn) const
-{
-    const f32 queryRadius = radius > 0.0f ? radius : 0.0f;
-    QueryRange(center - queryRadius, center + queryRadius, fn);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 201" src="/slides/code-nexus-scene-spatial-2/index.html" loading="lazy" title="Engine/Scene/Include/Nexus/Scene/UniformGrid2D.h のコード"></iframe>
 
 ### 設計判断
 

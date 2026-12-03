@@ -57,18 +57,7 @@ f(x) = \text{saturate}\!\left(\frac{x\,(2.51\,x + 0.03)}{x\,(2.43\,x + 0.59) + 0
 
 ### 実装
 
-```hlsl
-// Shaders/PostComposite.hlsl
-    float3 color = SampleScene(uv) * exposure;
-
-    if (gPush.gainMapIndex != kInvalidIndex && gPush.gainMapWidth > 0u && gPush.gainMapHeight > 0u)
-    {
-        const float logLuminance = log2(max(Luminance(color), 1.0e-5));
-        color *= exp2(BilateralGain(uv, logLuminance));
-    }
-    // ...
-    color = AcesFilm(SanitizeHdr(color));
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 310" src="/slides/code-nexus-renderer-post-process-1/index.html" loading="lazy" title="シーンの色に露出とトーンマップをかけるコード"></iframe>
 
 適正露出度の重みと順応の式は、`PostProcessMath.h` に C++ の参照実装があり、ユニットテストが付いています。シェーダは同じ式を書き、式を変えるときは両方を直す方針です (ADR 026)。
 

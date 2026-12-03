@@ -53,71 +53,13 @@ classDiagram
 
 出現の保証と、重み付き抽選の部分です。
 
-```csharp
-// Assets/_Project/Scripts/Runtime/Map/MapLottery.cs
-// 注②: 残りのマップ全部で出しても足りるかぎりは確率に任せ、ぎりぎりになったら固定で入れる
-RoomKind guaranteed = _config.GuaranteedKind;
-if (mapNumber <= _config.GuaranteedByMap && GuaranteedShown < _config.GuaranteedCount)
-{
-    int mapsLeft = _config.GuaranteedByMap - mapNumber + 1;
-    if (_config.GuaranteedCount - GuaranteedShown >= mapsLeft)
-    {
-        result.Add(guaranteed);
-        _candidates.Remove(guaranteed);
-    }
-}
-
-while (result.Count < _config.ChoiceCount && _candidates.Count > 0)
-{
-    RoomKind picked = PickWeighted(mapNumber);
-    _candidates.Remove(picked);
-
-    if (picked == RoomKind.Boss)
-    {
-        result.Clear();
-        result.Add(RoomKind.Boss);
-        break;
-    }
-
-    result.Add(picked);
-    // ...
-}
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 652" src="/slides/code-hitoriga-1/index.html" loading="lazy" title="出現の保証と重み付き抽選のコード"></iframe>
 
 ### 一度決めた候補は引き直さない
 
 候補は1つのマップにつき一度だけ抽選し、同じマップの中では何度問い合わせても同じ結果を返します。部屋を読み込み直したり、中断したところから再開したりしても、扉の行き先が変わらないようにするためです。扉に入るときも、今の候補にない種類なら受け付けません。
 
-```csharp
-// Assets/_Project/Scripts/Runtime/Map/MapRoute.cs
-public static IReadOnlyList<RoomKind> NextChoices()
-{
-    if (!IsRunning || IsLastMap)
-    {
-        return System.Array.Empty<RoomKind>();
-    }
-
-    if (_choices == null)
-    {
-        _choices = _lottery.Draw(CurrentMap + 1);
-    }
-
-    return _choices;
-}
-
-public static bool Enter(RoomKind kind)
-{
-    if (_choices == null || !_choices.Contains(kind))
-    {
-        // ...
-        return false;
-    }
-
-    _choices = null;
-    CurrentMap++;
-    // ...
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 652" src="/slides/code-hitoriga-2/index.html" loading="lazy" title="一度抽選した候補を使い回すコード"></iframe>
 
 ## 判断と振り返り
 

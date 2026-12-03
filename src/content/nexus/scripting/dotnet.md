@@ -13,16 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Scripting/Include/Nexus/Scripting/DotNetHost.h
-        // Boots the runtime from a component .runtimeconfig.json (idempotent). Returns false on
-        // failure with details in LastError().
-        bool Initialize(const char* runtimeConfigPath);
-
-        // Resolves a static [UnmanagedCallersOnly] method to a raw callable pointer.
-        // typeName: "Namespace.Type, AssemblyName"; methodName: the method name.
-        // Returns nullptr on failure (see LastError()). Cast the result to the matching C
-        // function-pointer type to call it.
-        void* GetFunctionPointer(const char* assemblyPath, const char* typeName,
-                                 const char* methodName);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 329" src="/slides/code-nexus-scripting-dotnet-1/index.html" loading="lazy" title=".NET ホストの初期化と関数ポインタ取得を宣言するコード"></iframe>

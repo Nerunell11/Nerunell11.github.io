@@ -11,15 +11,6 @@ flowchart TD
     C --> D["バッファを返す"]
 ```
 
-```cpp
-// Engine/Audio/Src/Win32/AudioDeviceWasapi.cpp
-            constexpr REFERENCE_TIME kBufferDuration = 10000000 / 20; // 50 ms.
-            hr = audioClient->Initialize(AUDCLNT_SHAREMODE_SHARED,
-                                         AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
-                                         kBufferDuration,
-                                         0,
-                                         &format.Format,
-                                         nullptr);
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 272" src="/slides/code-nexus-audio-wasapi-1/index.html" loading="lazy" title="WASAPI の共有ストリームを初期化するコード"></iframe>
 
 ADR 004 はミキサの自作と WASAPI の直接利用を方針としています。miniaudio のようなライブラリは使っていません。Sandbox でミキサとデバイスを初期化しています。

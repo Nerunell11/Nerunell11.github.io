@@ -23,11 +23,4 @@ flowchart TD
 
 ### 実装
 
-```cmake
-// Engine/ImGui/CMakeLists.txt
-add_library(NexusImGui STATIC ${NX_IMGUI_SOURCES} ${NX_IMGUI_HEADERS})
-add_library(Nexus::ImGui ALIAS NexusImGui)
-
-target_include_directories(NexusImGui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Include)
-target_link_libraries(NexusImGui PUBLIC Nexus::Foundation Nexus::Platform Nexus::RHI imgui)
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 182" src="/slides/code-nexus-thirdparty-1/index.html" loading="lazy" title="ImGui ライブラリの CMake 定義のコード"></iframe>

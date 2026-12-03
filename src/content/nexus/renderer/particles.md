@@ -40,36 +40,11 @@ RHI に、ブレンドモード `kOpaque` / `kAlpha` / `kAdditive` を持たせ�
 
 並べ替えの比較関数です。アルファの板を先に、視線方向の深度が大きい (遠い) ものから並べます。加算の板はあとに回し、順序を問いません。
 
-```cpp
-// Engine/Renderer/Src/ParticleRenderer.cpp
-        std::sort(m_quads.begin(), m_quads.end(),
-                  [](const Quad& lhs, const Quad& rhs)
-                  {
-                      const bool lhsAdditive = lhs.blend == rhi::BlendMode::kAdditive;
-                      const bool rhsAdditive = rhs.blend == rhi::BlendMode::kAdditive;
-                      if (lhsAdditive != rhsAdditive)
-                      {
-                          return !lhsAdditive;
-                      }
-                      if (!lhsAdditive && lhs.viewDepth != rhs.viewDepth)
-                      {
-                          return lhs.viewDepth > rhs.viewDepth;
-                      }
-                      return lhs.texture.Index() < rhs.texture.Index();
-                  });
-```
+<iframe class="code-step" style="aspect-ratio: 760 / 424" src="/slides/code-nexus-renderer-particles-1/index.html" loading="lazy" title="粒子の板を並べ替える比較関数のコード"></iframe>
 
 更新の本体は次のとおりです。
 
-```cpp
-// Engine/Renderer/Src/ParticleSystem.cpp
-        const f32 dragFactor = Max(0.0f, 1.0f - m_desc.drag * dt);
-        for (Particle& particle : m_particles)
-        {
-            particle.velocity += m_desc.acceleration * dt;
-            particle.velocity *= dragFactor;
-            particle.position += particle.velocity * dt;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 253" src="/slides/code-nexus-renderer-particles-2/index.html" loading="lazy" title="粒子の速度と位置を更新するコード"></iframe>
 
 ジオラマのシーンの記録画像です。
 

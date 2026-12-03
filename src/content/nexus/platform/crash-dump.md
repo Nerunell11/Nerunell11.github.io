@@ -17,17 +17,7 @@ flowchart TD
 
 ファイル名は `crash_YYYYMMDD_HHMMSS.dmp` の形で、ローカル時刻です。種類は `MiniDumpNormal` で、例外の情報を付けて書きます。
 
-```cpp
-// Engine/Platform/Src/Win32/Win32CrashHandler.cpp
-            // Give the app a chance to flush logs / attach replay before we dump.
-            if (g_crashCallback != nullptr)
-            {
-                g_crashCallback(g_crashUser);
-            }
-
-            SYSTEMTIME now = {};
-            GetLocalTime(&now);
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 291" src="/slides/code-nexus-platform-crash-dump-1/index.html" loading="lazy" title="クラッシュダンプを書く前の処理のコード"></iframe>
 
 `SetCrashCallback` で登録したコールバックは、ダンプを書く前に呼ばれます。ログの履歴を書き出す、といった使い方を想定しています。落ちた直後の不安定な状態で動くので、短く、他に依存しない処理にする前提です。
 

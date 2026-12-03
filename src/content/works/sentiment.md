@@ -113,17 +113,7 @@ flowchart TD
 
 使い回している作業用コンテナです。
 
-```cpp
-// src/Core/Systems/Pathfinding/Pathfinding.h
-struct PathfinderContext {
-    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> openList;
-    std::unordered_set<GridCoord, GridCoordHash> closedSet;
-    std::unordered_map<GridCoord, float, GridCoordHash> gCostMap;
-    std::unordered_map<GridCoord, GridCoord, GridCoordHash> parentMap;
-    std::vector<GridCoord> pathBuffer;
-    // ...
-};
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 291" src="/slides/code-sentiment-1/index.html" loading="lazy" title="経路探索で使い回す作業用コンテナのコード"></iframe>
 
 なお、経路探索をワーカースレッドで回す仕組みは、チームの別のメンバーが担当しています。
 
@@ -139,15 +129,7 @@ GPU が圧縮されたまま扱える形式なので、**実行中のメモリ�
 
 スキルの効果範囲や防衛ラインの表示を、専用のシェーダーで描いています。ワールド座標の X + Z から45度の斜線を生成し、位相を時間で進めることでストライプが流れて見えます。
 
-```hlsl
-// ワールド座標から斜線ストライプを作り、位相をずらして流す
-float stripeValue = (i.worldPos.x + i.worldPos.z) / stripeWidth + stripePhase;
-float pattern     = frac(stripeValue);
-
-// 境界を柔らかくしてジャギーを消す
-float edge  = abs(pattern - 0.5f) * 4.0f;
-float alpha = 1.0f - smoothstep(0.3f, 0.5f, edge);
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 253" src="/slides/code-sentiment-2/index.html" loading="lazy" title="斜線ストライプの効果範囲を描くシェーダーのコード"></iframe>
 
 色は定数バッファから渡しているので、同じシェーダーで NPC の射程（水色）と防衛ライン（赤）を描き分けています。
 
@@ -157,17 +139,7 @@ float alpha = 1.0f - smoothstep(0.3f, 0.5f, edge);
 
 角度と角速度を更新している部分です。
 
-```cpp
-// src/Graphics/UI/Gameplay/CardUI.cpp
-m_pinchAngleVel +=
-    (io.MousePos.x - m_prevMousePosForPinch.x) * PINCH_SENSITIVITY;
-m_pinchAngle += m_pinchAngleVel;
-m_pinchAngleVel *= PINCH_VEL_DAMPING;
-m_pinchAngle *= PINCH_ANGLE_DAMPING;
-// ...
-const float c = std::cos(m_pinchAngle);
-const float s = std::sin(m_pinchAngle);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-sentiment-3/index.html" loading="lazy" title="つままれた NPC の揺れを更新するコード"></iframe>
 
 ## 詰まった点と解決
 
@@ -175,16 +147,7 @@ const float s = std::sin(m_pinchAngle);
 
 仮の壁を足した状態で経路を探している部分です。
 
-```cpp
-// src/Core/Systems/Placement/WallPlacementSystem.cpp
-std::vector<Pathfinding::GridCoord> path;
-constexpr int maxIterations =
-    GameConstants::Rendering::Pathfinding::QUICK_CHECK_ITERATIONS;
-const auto* obstacles = &pendingObstacles;
-bool pathExists = Pathfinding::findPath(
-    ecs, startCoord, goalCoord, path, maxIterations, obstacles);
-// ...
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 272" src="/slides/code-sentiment-4/index.html" loading="lazy" title="仮の壁を足した状態で経路を探すコード"></iframe>
 
 ## 判断と振り返り
 

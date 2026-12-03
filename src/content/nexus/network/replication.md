@@ -21,19 +21,7 @@ flowchart TD
 
 差分では、フィールドごとに 1 ビットの「変わったか」フラグを置き、変わったものだけ値を続けます。比較は元の値のバイト列で行います。
 
-```cpp
-// Engine/Network/Src/Replication/Replication.cpp
-        for (usize fieldIndex = 0; fieldIndex < schema.fields.Size(); ++fieldIndex)
-        {
-            const ReplicatedField& field = schema.fields[fieldIndex];
-            const bool changed = FieldChanged(field, baseline, current);
-            writer.WriteBool(changed);
-            if (changed)
-            {
-                WriteField(writer, field, current);
-            }
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 740 / 329" src="/slides/code-nexus-network-replication-1/index.html" loading="lazy" title="変わったフィールドだけを書き出すコード"></iframe>
 
 ### 量子化
 
@@ -46,14 +34,7 @@ v' = \min + \frac{q}{2^{b}-1}\,(\max - \min)
 
 `v` は元の値、`q` は送る整数、`v'` は復元した値です。丸めの幅から、誤差は最大で `(max - min) / (2(2^b - 1))` です。たとえば範囲が -100〜100、16 ビットなら約 0.0015 です。ビットは LSB 先頭で詰め、バイト順は実行環境に依存しません。
 
-```cpp
-// Engine/Network/Include/Nexus/Network/BitStream.h
-            const f64 maxQuantized = MaxQuantizedValue(bits);
-            const f32 clamped = Clamp(value, min, max);
-            const f64 normalized =
-                static_cast<f64>(clamped - min) / static_cast<f64>(max - min);
-            f64 rounded = std::floor(normalized * maxQuantized + 0.5);
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 234" src="/slides/code-nexus-network-replication-2/index.html" loading="lazy" title="値を範囲内で量子化するコード"></iframe>
 
 ### 設計判断
 

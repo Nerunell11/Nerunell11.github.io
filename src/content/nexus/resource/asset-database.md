@@ -13,24 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Resource/Include/Nexus/Resource/AssetDatabase.h
-        // packPath / manifestPath are read through FileSystem. manifestPath may be nullptr; in
-        // that mode only AssetId-based reads are available.
-        Result<void, MountError> Mount(FileSystem& fs,
-                                       const char* packPath,
-                                       const char* manifestPath);
-
-        void Unmount();
-        bool IsMounted() const;
-        u32 MountedPackCount() const;
-
-        bool ResolvePath(StringView sourcePath, AssetId& outId) const;
-        // Reverse of ResolvePath, for tools that enumerate assets and need a name to show.
-        // Only available for packs mounted with a manifest. The view points into the
-        // database and stays valid until Unmount().
-        bool TryGetSourcePath(AssetId id, StringView& outSourcePath) const;
-        bool TryGetTypeTag(AssetId id, u64& outTypeTag) const;
-
-        Result<PackBlob, AssetError> Read(AssetId id, Array<u8>& outStorage) const;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 481" src="/slides/code-nexus-resource-asset-database-1/index.html" loading="lazy" title="アセットデータベースの公開関数を宣言するコード"></iframe>

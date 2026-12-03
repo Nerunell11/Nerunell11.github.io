@@ -25,18 +25,7 @@ Vulkan のほうは CPU 実行で遅いため、全ターゲットではなく�
 
 実行ファイルには共通の引数があります。`--smoke` は 120 フレームを描いて終了し、`--warp` はソフトウェアアダプタを許可します。CI は Vulkan を `--vulkan --warp` で起動します。
 
-```cpp
-// Engine/Runtime/Src/Application.cpp
-if (softwareAdapterRequested)
-{
-    config.allowSoftwareAdapter = true;
-    // ...
-    if (!explicitBackend)
-    {
-        config.backend = rhi::Backend::kD3D12;
-    }
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 310" src="/slides/code-nexus-rhi-ci-rendering-1/index.html" loading="lazy" title="ソフトウェアアダプタ要求時のバックエンドを決めるコード"></iframe>
 
 `allowSoftwareAdapter` は、両バックエンドで等しく効きます。ゲームが気づかないうちにソフトウェア描画で動くのを防ぐためのフラグで、オフが既定です。Vulkan も、CPU 種別の物理デバイスを、このフラグが立っているときだけ候補に入れます。ハードウェアがあれば、常にそちらを優先します。
 

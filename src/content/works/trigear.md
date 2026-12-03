@@ -41,38 +41,7 @@ flowchart TD
 
 攻撃の入力を受けて、派生かコンボの何段目かを決めている部分です。
 
-```csharp
-// Assets/Script/Player/PlayerAttack.cs
-private void ProcessWeaponAttackInput(bool grounded, float now)
-{
-    if (!TryGetPressedWeaponType(out var weapon))
-        return;
-
-    if (_groundComboJustEnded || _groundComboEndCooldownTimer > 0f)
-        return;
-
-    if (!grounded)
-        return;
-
-    _weaponChange?.SetEquipped(weapon);
-    // ...
-
-    if (TryProcessWeaponPairGroundTransition(weapon, now, logPrefix))
-    {
-        // ...
-        return;
-    }
-
-    if (now - _animComboState.GetLastGroundAttackTime(weapon) > comboResetDelay)
-        _animComboState.ResetGroundComboIndex(weapon);
-
-    var gIdx = _animComboState.GetGroundComboIndex(weapon);
-    var stage = gIdx + 1;
-    PlayGroundAttackAnimation(stage);
-    _animComboState.SetGroundComboIndex(weapon, (gIdx + 1) % 3);
-    // ...
-}
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 690" src="/slides/code-trigear-1/index.html" loading="lazy" title="Assets/Script/Player/PlayerAttack.cs のコード"></iframe>
 
 剣と盾の当たり判定は、アニメーションのうち攻撃が当たってよい区間だけで行い、同じ相手に同じ攻撃が二重に当たらないようにしています。
 
@@ -93,25 +62,7 @@ classDiagram
 
 通常の敵は「待機 → 追跡 → 攻撃」を繰り返し、攻撃を受けると怯み、体力がなくなると撃破されます。追跡中に、探知範囲から外れたか、攻撃範囲に入ったかを見ている部分です。
 
-```csharp
-// Assets/Script/Enemy/States/EnemyChaseState.cs
-var offset = targetPos - _owner.transform.position;
-var distSqr = offset.sqrMagnitude;
-
-// 探知範囲外に出たら Idle へ戻る
-if (distSqr > detectionRangeSqr)
-{
-    _owner.StateMachine.ChangeState(_owner.IdleState);
-    return;
-}
-
-// 攻撃範囲内かつクールダウン完了で Attack へ
-if (distSqr <= attackRangeSqr && _owner.CanAttack)
-{
-    _owner.StateMachine.ChangeState(_owner.AttackState);
-    return;
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 443" src="/slides/code-trigear-2/index.html" loading="lazy" title="Assets/Script/Enemy/States/EnemyChaseState.cs のコード"></iframe>
 
 ### ボスの行動の抽選
 

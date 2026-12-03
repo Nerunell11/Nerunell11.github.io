@@ -46,24 +46,11 @@ w = k(x)\,k(y)\cdot \exp\!\left(-\frac{|z_c-z_s|}{\sigma_z\, z_c\, 2^i}\right)\c
 
 à-trous の 1 タップ分の重みの計算です。
 
-```hlsl
-// Shaders/DenoiseAtrous.hlsl
-            const float kernelWeight = DnB3Kernel(x) * DnB3Kernel(y);
-            const float geometryWeight = DnEdgeWeight(
-                centerGuide.z, guide.z, centerNormal, DnOctDecode(guide.xy),
-                gPush.stepSize, gPush);
-            const float diffuseWeight = kernelWeight * geometryWeight * DnLuminanceWeight(
-                centerLuminance.x, DnLuminance(diffuse.rgb),
-                filteredVariance.x, gPush.luminanceSigma);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 272" src="/slides/code-nexus-renderer-path-tracing-1/index.html" loading="lazy" title="à-trous の 1 タップ分の重みを求めるコード"></iframe>
 
 最終の反復は、放射輝度のフィルタと同時に、色の合成まで行います。
 
-```hlsl
-// Shaders/DenoiseAtrous.hlsl
-    const float3 outputColor = emission + diffuseAlbedo * diffuse +
-                               specularAlbedo * specular;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 125" src="/slides/code-nexus-renderer-path-tracing-2/index.html" loading="lazy" title="最終の反復で色を合成するコード"></iframe>
 
 3 つのノイズ除去の比較と、輪郭の拡大です。
 

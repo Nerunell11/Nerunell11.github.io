@@ -13,14 +13,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Server/Src/Main.cpp
-    constexpr nx::f64 kSimStepSeconds = 1.0 / 30.0;
-    constexpr nx::f64 kMaxCatchupSeconds = 0.25;
-    constexpr nx::f64 kMaxSleepSeconds = 0.002;
-    constexpr int kMaxDatagramsPerLoop = 64;
-    constexpr nx::u64 kSmokeTicks = 120;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 182" src="/slides/code-nexus-server-1/index.html" loading="lazy" title="サーバーのループ定数を定義するコード"></iframe>
 
 ### 実行結果
 
