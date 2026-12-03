@@ -13,15 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Resource/Include/Nexus/Resource/AssetCooker.h
-    enum class CookAssetType
-    {
-        kUnsupported, // Not an asset at all: .nxmeta sidecars.
-        kTexture,     // .png / .jpg / .jpeg
-        kMesh,        // .gltf / .glb / .fbx
-        kMaterial,    // .nxmat (see CookedAssets.h)
-        kFont,        // .ttf / .otf (see CookedAssets.h)
-        kBinary,      // Anything else: stored byte for byte, so nothing is dropped silently.
-    };
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 258" src="/slides/code-nexus-resource-cooker-1/index.html" loading="lazy" title="クック対象のアセット種別を定義するコード"></iframe>

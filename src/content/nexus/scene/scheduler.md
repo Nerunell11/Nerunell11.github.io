@@ -11,14 +11,7 @@ ECS のシステムを複数のスレッドで同時に動かすためのスケ�
 
 そこで、システムの登録時に Reads と Writes を型で宣言させます。実際に NexusDefense が登録しているコードです。
 
-```cpp
-// Samples/TowerDefense/Core/TdSystems.cpp
-scheduler.Add<nx::Reads<TdPosition, TdEnemyStats, TdLagState>,
-              nx::Writes<TdVelocity>>(
-    "TD/EnemyAI", &EnemyAiSystem, &context);
-scheduler.Add<nx::Reads<TdVelocity>, nx::Writes<TdPosition>>(
-    "TD/Movement", &MovementSystem, &context);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 182" src="/slides/code-nexus-scene-scheduler-1/index.html" loading="lazy" title="Samples/TowerDefense/Core/TdSystems.cpp のコード"></iframe>
 
 宣言はビットセット (コンポーネント型 ID をビット位置にしたもの) になります。システム `$A$` の読む集合を `$R_A$`、書く集合を `$W_A$` とすると、2 つのシステムが衝突するのは次のいずれかのときです。
 
@@ -59,40 +52,15 @@ flowchart TD
 
 ウェーブの割り当ては `Build()` で行います。式をそのままコードにしたものです。
 
-```cpp
-// Engine/Scene/Src/SystemScheduler.cpp
-usize wave = 0;
-for (usize previousIndex = 0; previousIndex < systemIndex; ++previousIndex)
-{
-    if (SystemsConflict(m_systems[systemIndex], m_systems[previousIndex]))
-    {
-        wave = Max(wave, m_systems[previousIndex].wave + 1u);
-    }
-}
-
-m_systems[systemIndex].wave = wave;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 277" src="/slides/code-nexus-scene-scheduler-2/index.html" loading="lazy" title="Engine/Scene/Src/SystemScheduler.cpp のコード"></iframe>
 
 衝突の判定は、3 組の集合の交差です。
 
-```cpp
-// Engine/Scene/Src/SystemScheduler.cpp
-return MasksIntersect(lhs.writes, rhs.writes) ||
-       MasksIntersect(lhs.writes, rhs.reads) ||
-       MasksIntersect(lhs.reads, rhs.writes);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 144" src="/slides/code-nexus-scene-scheduler-3/index.html" loading="lazy" title="Engine/Scene/Src/SystemScheduler.cpp のコード"></iframe>
 
 実行は、ウェーブごとにシステムをジョブとして投入し、全部の完了を待ちます。構造変更はシステムごとのコマンドバッファに積まれ、待ったあとで呼び出しスレッドが登録順に適用します。どのシステムが先に終わったかは、適用順に影響しません。
 
-```cpp
-// Engine/Scene/Src/SystemScheduler.cpp
-for (usize slot = begin; slot < end; ++slot)
-{
-    EntityCommandBuffer* commands = m_commands[m_waveSystems[slot]];
-    commands->Apply(world);
-    commands->Clear();
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 201" src="/slides/code-nexus-scene-scheduler-4/index.html" loading="lazy" title="Engine/Scene/Src/SystemScheduler.cpp のコード"></iframe>
 
 コマンドバッファ、ウェーブごとのシステム番号、ジョブハンドルは `Build()` で一度だけ確保し、毎フレーム使い回します。1 フレームのスケジューリングでアロケーションは起きません。
 

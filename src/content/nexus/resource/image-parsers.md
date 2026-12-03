@@ -11,18 +11,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Resource/Include/Nexus/Resource/Image.h
-    // Baseline sequential DCT JPEG (JFIF/Exif): 8-bit huffman, grayscale or YCbCr,
-    // 4:4:4 / 4:2:2 / 4:2:0 chroma subsampling, restart markers. Progressive,
-    // arithmetic-coded, and 12-bit files are rejected with kUnsupportedFormat.
-    // Output is RGBA8 (alpha = 255), same contract as DecodePng.
-    Result<Image, ImageError> DecodeJpeg(const void* data, usize size, IAllocator& allocator);
-
-    // OpenEXR subset: single-part scanline images, increasing line order,
-    // NONE/ZIPS/ZIP/PIZ/DWAA/DWAB compression, half or float R/G/B or Y-only grayscale
-    // (A optional, defaults to 1). Covers the HDRI environment maps and Poly Haven
-    // texture EXRs (roughness/metallic/normal); tiled/deep/multi-part files are rejected.
-    Result<ImageF, ImageError> DecodeExr(const void* data, usize size, IAllocator& allocator);
-    void FreeImage(ImageF& image);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 367" src="/slides/code-nexus-resource-image-parsers-1/index.html" loading="lazy" title="JPEG と EXR のデコード関数を宣言するコード"></iframe>

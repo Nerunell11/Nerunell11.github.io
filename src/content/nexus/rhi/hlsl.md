@@ -14,14 +14,7 @@ flowchart TD
 
 実行時は、使っているバックエンドに応じて拡張子を選んで読み込みます (`dxil` か `spv`)。
 
-```cmake
-# Shaders/CMakeLists.txt
-COMMAND ${NX_DXC_EXECUTABLE}
-        -T ${PROFILE} -E ${ENTRY}
-        -spirv -fspv-target-env=vulkan1.3 -fspv-entrypoint-name=${SPV_ENTRY_NAME}
-        -WX -Zi -Fo ${SPV_OUTPUT}
-        ${CMAKE_CURRENT_SOURCE_DIR}/${SOURCE}
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 234" src="/slides/code-nexus-rhi-hlsl-1/index.html" loading="lazy" title="HLSL を SPIR-V にコンパイルするコマンドのコード"></iframe>
 
 SPIR-V 側では、エントリポイントの名前を `VSMain` / `PSMain` / `CSMain` に付け替えます。Vulkan バックエンドが、ステージごとに決まった名前でシェーダを作るためです。DXIL は名前を見ずにステージで引くので、1 つのファイルに同じステージの複数のエントリを置けます。
 
@@ -29,23 +22,11 @@ SPIR-V 側では、エントリポイントの名前を `VSMain` / `PSMain` / `C
 
 リソースの宣言は `Shaders/Bindless.hlsli` に集めています。同じ宣言が、Vulkan では `set 0` のバインディングに、DirectX 12 ではレジスタ空間に対応します。
 
-```hlsl
-// Shaders/Bindless.hlsli
-[[vk::binding(0, 0)]] Texture2D        gTextures[] : register(t0, space0);
-[[vk::binding(1, 0)]] SamplerState     gSampler    : register(s0, space0);
-[[vk::binding(2, 0)]] ByteAddressBuffer gBuffers[] : register(t0, space1);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 144" src="/slides/code-nexus-rhi-hlsl-2/index.html" loading="lazy" title="バインドレスのリソース宣言のコード"></iframe>
 
 プッシュ定数は、`__spirv__` が定義されているかどうかで書き分けます。Vulkan ではプッシュ定数、DirectX 12 ではルート定数になります。
 
-```hlsl
-// Shaders/Bindless.hlsli
-#ifdef __spirv__
-#define NX_PUSH_CONSTANTS(Type, name) [[vk::push_constant]] Type name;
-#else
-#define NX_PUSH_CONSTANTS(Type, name) ConstantBuffer<Type> name : register(b0, space0);
-#endif
-```
+<iframe class="code-step" style="aspect-ratio: 760 / 234" src="/slides/code-nexus-rhi-hlsl-3/index.html" loading="lazy" title="プッシュ定数を API ごとに書き分けるコード"></iframe>
 
 頂点入力は、`TEXCOORD<location>` のセマンティクスと、明示した `[[vk::location(N)]]` に統一しています。RHI の location 番号で決まる頂点レイアウトが、両 API で一致します。
 

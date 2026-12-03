@@ -13,23 +13,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Editor/Src/Core/EditorState.h
-    struct EditorComponentUi
-    {
-        const char* name = nullptr;
-        const TypeInfo* typeInfo = nullptr;
-        bool (*has)(World& world, Entity entity) = nullptr;
-        void* (*getMutable)(World& world, Entity entity) = nullptr;
-        // Adds a default-constructed component. No-op when the entity already has one.
-        void (*add)(World& world, Entity entity) = nullptr;
-        // Removes it. No-op when the entity does not have one.
-        void (*remove)(World& world, Entity entity) = nullptr;
-        // Copies the component from one entity to another, used by duplicate. Does nothing
-        // when the source lacks it.
-        void (*copyTo)(World& world, Entity source, Entity destination) = nullptr;
-    };
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 405" src="/slides/code-nexus-editor-core-1/index.html" loading="lazy" title="コンポーネントの UI 用登録を定義するコード"></iframe>
 
 ### 実行結果
 

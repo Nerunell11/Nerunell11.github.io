@@ -13,21 +13,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Tools/JobBench/Main.cpp
-        // One untimed warm-up so first-touch page faults and queue growth are not
-        // charged to the first measured repetition.
-        jobs.ParallelFor(count, grain, workload);
-
-        std::vector<f64> samples;
-        samples.reserve(static_cast<nx::usize>(reps));
-        for (int rep = 0; rep < reps; ++rep)
-        {
-            const auto start = Clock::now();
-            jobs.ParallelFor(count, grain, workload);
-            samples.push_back(MillisecondsSince(start));
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 367" src="/slides/code-nexus-tools-job-bench-1/index.html" loading="lazy" title="ParallelFor を繰り返し測定するコード"></iframe>
 
 ### 実行結果
 

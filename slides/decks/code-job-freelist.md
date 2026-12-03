@@ -3,6 +3,7 @@ theme: default
 title: ジョブ状態の空きリストをワーカーごとに分ける
 routerMode: hash
 colorSchema: dark
+wakeLock: false
 canvasWidth: 680
 aspectRatio: 10/9
 fonts:
@@ -18,7 +19,7 @@ class: code-step
 </div>
 
 ````md magic-move {lines: false}
-```cpp
+```cpp {1,15}
 m_jobsMutex.Lock();
 if (!m_freeStates.IsEmpty())
 {
@@ -36,7 +37,7 @@ generation = state->status.Load(MemoryOrder::kAcquire) >> 1;
 m_jobsMutex.Unlock();
 ```
 
-```cpp
+```cpp {1-2,15,19}
 const usize localBucketIndex = CurrentFreeStateBucketIndex();
 state = PopFreeState(localBucketIndex);
 if (state == nullptr)

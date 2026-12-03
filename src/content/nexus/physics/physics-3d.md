@@ -10,15 +10,7 @@ j=-\frac{(1+e)v_n}{M_{\mathrm{eff}}^{-1}}
 
 `$j$` は衝撃量、`$e$` は反発係数、`$v_n$` は接触法線方向の相対速度、分母は回転を含む有効逆質量です。
 
-```cpp
-// Engine/Physics/Src/PhysicsWorld3D.cpp
-                    const f32 restitution = Max(a->def.restitution, b->def.restitution);
-                    const f32 j = -(1.0f + restitution) * velAlongNormal / invMassSum;
-                    const Vec3 impulse = contact.normal * j;
-                    ApplyImpulseToBody(*a, -impulse, ra);
-                    ApplyImpulseToBody(*b, impulse, rb);
-                    contact.normalImpulse += j;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 253" src="/slides/code-nexus-physics-physics-3d-1/index.html" loading="lazy" title="衝突の衝撃を求めて適用するコード"></iframe>
 
 ### 連続衝突と候補の列挙
 

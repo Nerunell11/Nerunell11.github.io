@@ -99,3 +99,40 @@
 #slide-container:has(.slidev-layout.code-step) > .absolute.bottom-0.left-0 {
   display: none;
 }
+
+/* 段階送りの操作バー (components/StepBar.vue) */
+.code-step .step-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.code-step .step-bar .step-button {
+  align-self: auto;
+  margin-top: 0;
+  min-width: 2.4rem;
+}
+
+.code-step .step-button:disabled {
+  border-color: #262626;
+  color: #555;
+  cursor: default;
+  background: none;
+}
+
+.code-step .step-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #a6a6a6;
+}
+
+.code-step .step-note {
+  font-size: 0.95rem;
+  color: #f5f5f5;
+}
+
+/* 長い行は縮小せず、コード枠の中で横スクロールさせる */
+.code-step .slidev-code {
+  overflow-x: auto;
+}

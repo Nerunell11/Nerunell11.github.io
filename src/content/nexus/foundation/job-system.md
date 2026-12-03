@@ -6,21 +6,7 @@ ECS のチャンク並列、アセットのロード、物理のアイランド�
 
 待つ側も遊びません。`Wait` は、完了するまでの間、まずキューにある仕事を実行し、仕事がなくなって初めて眠ります。そのため、ジョブの中から別のジョブを投入して待っても、デッドロックしません。
 
-```cpp
-// Engine/Foundation/Src/Jobs/JobSystem.cpp
-while (state->status.Load(MemoryOrder::kSeqCst) == pending)
-{
-    // Help first: executing a queued job is always better than blocking on it.
-    if (ExecuteOne())
-    {
-        continue;
-    }
-
-    ParkUntilJobCompletes([state, pending]() {
-        return state->status.Load(MemoryOrder::kSeqCst) != pending;
-    });
-}
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 367" src="/slides/code-nexus-foundation-job-system-1/index.html" loading="lazy" title="ジョブの完了を待つループのコード"></iframe>
 
 `ParallelFor(count, grainSize, fn)` は、`count` 個の要素を `grainSize` 個ずつのチャンクに割り、チャンクごとにジョブを投入して、全部を待ちます。チャンクの数は次のとおりです。
 
@@ -42,12 +28,7 @@ n_{\text{chunk}} = \left\lceil \frac{\text{count}}{\text{grainSize}} \right\rcei
 
 待っているジョブが終わったのか、状態が再利用されて別のジョブのものになったのかを、1 回のロードで決められます。解放時は `(generation + 1) << 1` を 1 回のストアで書き込み、世代を上げることと完了ビットを落とすことを同時に行います。
 
-```cpp
-// Engine/Foundation/Src/Jobs/JobSystem.cpp
-const u64 generation = state->status.Load(MemoryOrder::kAcquire) >> 1;
-// ...
-state->status.Store((generation + 1) << 1, MemoryOrder::kSeqCst);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 144" src="/slides/code-nexus-foundation-job-system-2/index.html" loading="lazy" title="世代を読み、1 つ進めて書き込むコード"></iframe>
 
 ### 実測
 

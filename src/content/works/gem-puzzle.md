@@ -47,29 +47,7 @@ flowchart TD
 
 生成の窓口になっている関数です。
 
-```cpp
-// src/scene/scene.cpp
-static std::unique_ptr<BaseScene> g_CurrentScene;
-
-static std::unique_ptr<BaseScene> CreateScene(SCENE scene)
-{
-    switch (scene)
-    {
-    case SCENE_TITLE:          return std::make_unique<TitleScene>();
-    case SCENE_MODE_SELECTION: return std::make_unique<ModeSelectionScene>();
-    case SCENE_GAME:           return std::make_unique<SinglePlayerGame>();
-    case SCENE_VS_MODE: {
-        auto vs = std::make_unique<VsMode>();
-        SetVsModeInstance(vs.get());
-        return vs;
-    }
-    case SCENE_RESULT:         return std::make_unique<ResultScene>();
-    case SCENE_SETTINGS:       return std::make_unique<SettingsScene>();
-    case SCENE_RANKING:        return std::make_unique<RankingScene>();
-    default:                   return nullptr;
-    }
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 519" src="/slides/code-gem-puzzle-1/index.html" loading="lazy" title="シーン種別から実体を作る生成の窓口のコード"></iframe>
 
 すべてのシーンが `BaseScene` を継承しているので、同じ型で生成して `g_CurrentScene` ひとつで持てます。
 
@@ -94,20 +72,7 @@ classDiagram
 
 対戦モードが持つメンバーと、Carrier に Stage を渡している箇所です。
 
-```cpp
-// src/scene/VsMode.h
-std::unique_ptr<VsModeBlock>   m_Block1;
-std::unique_ptr<VsModeBlock>   m_Block2;
-std::unique_ptr<VsModeCarrier> m_Carrier1;
-std::unique_ptr<VsModeCarrier> m_Carrier2;
-std::unique_ptr<VsModeStage>   m_Stage1;
-std::unique_ptr<VsModeStage>   m_Stage2;
-
-// src/scene/VsMode.cpp
-m_Carrier1->SetStage(m_Stage1.get());
-// ...
-m_Carrier2->SetStage(m_Stage2.get());
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 348" src="/slides/code-gem-puzzle-2/index.html" loading="lazy" title="対戦モードの 2 人分のメンバーと Stage の受け渡しのコード"></iframe>
 
 `VsMode` が6つすべてを所有し、`VsModeCarrier` は対応する `VsModeStage` を所有せずに参照します。
 

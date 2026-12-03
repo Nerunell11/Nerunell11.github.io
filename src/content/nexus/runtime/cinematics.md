@@ -22,28 +22,7 @@ u = \operatorname{saturate}\!\left(\frac{t - t_a}{t_b - t_a}\right)
 
 イベントは、前回の時刻を除き今回の時刻を含む区間 `(t_prev, t_now]` にあるものを発火します。ループで先頭に戻った直後の区間だけは、始点(時刻 0)も含めます。
 
-```cpp
-// Engine/Runtime/Src/CinematicTimeline.cpp
-        for (const CineEventKey& event : m_events)
-        {
-            if (event.time > end)
-            {
-                break;
-            }
-
-            if (event.time < start)
-            {
-                continue;
-            }
-
-            if (!includeStart && event.time == start)
-            {
-                continue;
-            }
-
-            outFired.Push(event.id);
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 500" src="/slides/code-nexus-runtime-cinematics-1/index.html" loading="lazy" title="区間内のイベントを発火させるコード"></iframe>
 
 ループ再生で 1 フレームが終端をまたぐときは、終端までの区間と、先頭からの区間を続けて処理します。終端ちょうどのイベントは終端側の区間で、時刻 0 のイベントは先頭側の区間で、それぞれ 1 回発火します。
 

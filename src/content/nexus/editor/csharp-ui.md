@@ -15,28 +15,7 @@ flowchart TD
 
 ### 実装
 
-```csharp
-// Editor/Managed/Nexus.UI/Types.cs
-public enum DrawCommandKind : uint
-{
-    Rect, RoundedRect, Line, Image, Text, PushClip, PopClip
-}
-[StructLayout(LayoutKind.Sequential)]
-public struct DrawCommand
-{
-    public DrawCommandKind Kind;
-    public uint Color;
-    public float X;
-    public float Y;
-    public float W;
-    public float H;
-    public float Param;
-    public int TextOffset;
-    public int TextLength;
-    public uint Reserved;
-    public ulong TextureId;
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 500" src="/slides/code-nexus-editor-csharp-ui-1/index.html" loading="lazy" title="C# UI の描画コマンドを定義するコード"></iframe>
 
 <figure>
   <img src="/images/works/nexus/editor-next.webp" alt="NexusEditorNext の画面" loading="lazy" />

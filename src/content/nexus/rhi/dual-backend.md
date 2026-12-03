@@ -18,31 +18,11 @@ flowchart TD
 
 バックエンドは `ParseCommonAppArgs` が読む引数 (`--vulkan` / `--vk`、`--dx12` / `--d3d12`、`--backend <名前>`) で決まります。`CreateDevice` は、選ばれたバックエンドの生成関数を呼ぶだけです。
 
-```cpp
-// Engine/RHI/Src/RHI.cpp
-switch (backend)
-{
-case Backend::kVulkan:
-    return CreateVulkanDevice(desc);
-case Backend::kD3D12:
-    return CreateD3D12Device(desc);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 272" src="/slides/code-nexus-rhi-dual-backend-1/index.html" loading="lazy" title="バックエンドごとにデバイスを作るコード"></iframe>
 
 DirectX 12 を選んだ端末で非対応 (`kUnsupported`) だった場合、`Application` は警告を出して Vulkan にフォールバックします。ただし、ソフトウェアラスタライザ (`--warp`) を明示した場合は、Vulkan に切り替えても意味がないので、フォールバックしません。
 
-```cpp
-// Engine/Runtime/Src/Application.cpp
-if (!createdDevice && m_backend == rhi::Backend::kD3D12 &&
-    !m_config.allowSoftwareAdapter &&
-    createdDevice.Error() == rhi::RHIError::kUnsupported)
-{
-    NX_LOG_WARN(LogApplication,
-                "DX12 backend unsupported on this machine; falling back to Vulkan");
-    m_backend = rhi::Backend::kVulkan;
-    createdDevice = rhi::CreateDevice(m_backend, deviceDesc);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 740 / 310" src="/slides/code-nexus-rhi-dual-backend-2/index.html" loading="lazy" title="DirectX 12 非対応時に Vulkan へ切り替えるコード"></iframe>
 
 `--warp` は、単独で指定すると D3D12 の WARP を選びます。`--vulkan` と一緒に指定すると、Vulkan のままソフトウェアデバイスを許可するだけです。引数の並び順で意味が変わらないよう、全引数を読んでから解決します。
 

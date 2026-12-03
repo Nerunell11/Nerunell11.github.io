@@ -20,17 +20,7 @@ I=\operatorname{clamp}\left(L\left(1-\frac{d}{R}\right),0,1\right)
 
 `$I$` は聞こえる強さ、`$L$` は音の大きさ、`$d$` は距離、`$R$` は最大半径です。
 
-```cpp
-// Engine/AI/Src/Perception.cpp
-        const f32 distance = Length(listener - sound.position);
-        if (distance > sound.maxRadius)
-        {
-            return false;
-        }
-
-        outIntensity = Saturate(sound.loudness * (1.0f - (distance / sound.maxRadius)));
-        return outIntensity > 0.0f;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 291" src="/slides/code-nexus-ai-perception-1/index.html" loading="lazy" title="音の聞こえる強さを求めるコード"></iframe>
 
 ### 記憶の更新
 

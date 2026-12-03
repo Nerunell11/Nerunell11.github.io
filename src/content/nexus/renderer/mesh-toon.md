@@ -47,25 +47,11 @@ b = \text{saturate}\!\left(\frac{\lfloor d\,s\rfloor}{s-1}\right),\qquad
 
 段階への量子化です。
 
-```hlsl
-// Shaders/MeshToon.hlsl
-float3 QuantizeToonBand(float d, float3 shadowColor, float stepCount)
-{
-    const float steps = max(stepCount, 2.0);
-    const float band = saturate(floor(d * steps) / (steps - 1.0));
-    return lerp(shadowColor, float3(1.0, 1.0, 1.0), band);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 253" src="/slides/code-nexus-renderer-mesh-toon-1/index.html" loading="lazy" title="トゥーンの明るさを段階に量子化するコード"></iframe>
 
 輪郭線の頂点シェーダです。
 
-```hlsl
-// Shaders/MeshToonOutline.hlsl
-    const float4 outlineColor = LoadOutlineColor(matBuf);
-    const float3 normalWS = normalize(mul(input.normal, (float3x3)gPush.model));
-    float4 world = mul(float4(input.position, 1.0), gPush.model);
-    world.xyz += normalWS * outlineColor.w;
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 163" src="/slides/code-nexus-renderer-mesh-toon-2/index.html" loading="lazy" title="輪郭線の頂点を法線方向に膨らませるコード"></iframe>
 
 `ToonRenderer::End` は、輪郭のパス、トゥーンのパスの順に、キューした描画をすべて記録します。呼び出しは `MeshRenderer::End` のあと、同じレンダリングパスの中です。深度アタッチメントが `MeshRenderer` と同じなので、PBR の物体と深度テストが合います。
 

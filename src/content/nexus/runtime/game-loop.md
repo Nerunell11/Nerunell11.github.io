@@ -25,23 +25,7 @@ flowchart TD
     D --> E["body(frame) を呼ぶ"]
 ```
 
-```cpp
-// Engine/Runtime/Include/Nexus/Runtime/Application.h
-            f32 dt = static_cast<f32>(frameTimer.Elapsed().Seconds());
-            if (dt > kMaxDeltaSeconds)
-            {
-                dt = kMaxDeltaSeconds;
-            }
-            frameTimer.Restart();
-
-            FrameInfo frame;
-            frame.dt = dt;
-            frame.time = static_cast<f32>(runTimer.Elapsed().Seconds());
-            frame.index = m_frameCount;
-            frame.smoke = m_config.smokeFrames != 0;
-
-            body(frame);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 405" src="/slides/code-nexus-runtime-game-loop-1/index.html" loading="lazy" title="1 フレームの経過時間を測って body を呼ぶコード"></iframe>
 
 経過時間は 0.05 秒(20 FPS 相当)で打ち切ります。長いフレームのあとに、シミュレーションが一度に大きく進むのを防ぎます。最小化されて大きさが 0 のあいだは、`body` を呼ばずにイベントを待ちます。タイマーも再始動するので、復帰した最初のフレームの `dt` に最小化していた時間は入りません。
 
@@ -56,21 +40,7 @@ a \leftarrow a + \Delta t;\quad
 
 `a` は溜めた時間、`n` は今回のフレームで実行した回数、`ε` は 10⁻⁷ です。1 フレームの実行は 8 回までで、8 回で打ち切って `a` がまだ `h` 以上のときは `a` を 0 にします。長い停止のあと、固定ステップが際限なく追いかけ続ける状態を避けるためです。直近の回数は `LastFixedStepCount` で取れます。
 
-```cpp
-// Engine/Runtime/Src/FrameScheduler.cpp
-        m_fixedAccumulator += dt;
-        while (m_fixedAccumulator + kAccumulatorEpsilon >= m_fixedTimestep &&
-               m_lastFixedStepCount < kMaxCatchupSteps)
-        {
-            ExecuteGroup(TickGroup::kFixedUpdate, m_fixedTimestep);
-            m_fixedAccumulator -= m_fixedTimestep;
-            if (m_fixedAccumulator < kAccumulatorEpsilon)
-            {
-                m_fixedAccumulator = 0.0f;
-            }
-            ++m_lastFixedStepCount;
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 367" src="/slides/code-nexus-runtime-game-loop-2/index.html" loading="lazy" title="固定ステップを必要な回数だけ実行するコード"></iframe>
 
 ### 使われ方と限界
 

@@ -10,15 +10,6 @@ p'=p+nd,\qquad v'=v-n\min(v\cdot n,0)
 
 `$p,v$` は位置と速度、`$n$` は接触法線、`$d$` は侵入深さです。
 
-```cpp
-// Engine/Physics/Src/CharacterController.cpp
-            result.position += deepest.normal * deepest.depth;
-
-            const f32 velocityIntoSurface = Dot(result.velocity, deepest.normal);
-            if (velocityIntoSurface < 0.0f)
-            {
-                result.velocity -= deepest.normal * velocityIntoSurface;
-            }
-```
+<iframe class="code-step" style="aspect-ratio: 720 / 272" src="/slides/code-nexus-physics-character-1/index.html" loading="lazy" title="接触面から押し戻して速度を補正するコード"></iframe>
 
 物理ワールドとはつながっていません。Samples と Sandbox を含むエンジンの他のモジュールからの呼び出しは確認できず、テストで使用されています。

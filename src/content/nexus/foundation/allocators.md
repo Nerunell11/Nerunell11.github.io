@@ -4,17 +4,7 @@
 
 `IAllocator` は `Alloc(size, align)`、`Free(ptr)`、`Name()` だけを持つ小さなインターフェースです。コンテナやワールドなどは、確保先を `IAllocator&` で受け取ります。何も渡さなければ、OS のヒープを使う `GetSystemAllocator()` が既定値になります。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Memory/Allocator.h
-class IAllocator
-{
-public:
-    virtual ~IAllocator() = default;
-    virtual void* Alloc(usize size, usize align) = 0;
-    virtual void  Free(void* ptr) = 0;
-    virtual const char* Name() const = 0;
-};
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-nexus-foundation-allocators-1/index.html" loading="lazy" title="確保先を抽象化する IAllocator の定義"></iframe>
 
 4 種類の使い分けは次のとおりです。
 
@@ -35,17 +25,7 @@ f = \lfloor \log_2 s \rfloor, \qquad k = \left\lfloor \frac{s - 2^{f}}{2^{f}/32}
 
 `$k$` は 0 から 31 で、2 段目は 32 分割 (`kSecondLevelBits = 5`) です。ここで `$f \ge 5$` の場合の式です。`$f < 5$` では刻み幅を 1 にしています。空きがあるリストはビットマップで持つので、要求を満たす空きブロックを、ビット走査で探せます。
 
-```cpp
-// Engine/Foundation/Src/Memory/TLSFAllocator.cpp
-first = BitScanReverse64(static_cast<u64>(size));
-const usize base = static_cast<usize>(1) << first;
-const usize step = first >= kSecondLevelBits ? base >> kSecondLevelBits : 1;
-second = static_cast<u32>((size - base) / step);
-if (second >= kSecondLevelCount)
-{
-    second = kSecondLevelCount - 1;
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-nexus-foundation-allocators-2/index.html" loading="lazy" title="サイズから 2 段のインデックスを求めるコード"></iframe>
 
 ### 設計判断
 

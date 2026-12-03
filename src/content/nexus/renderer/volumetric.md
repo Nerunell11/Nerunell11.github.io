@@ -50,23 +50,9 @@ w = \max(1-|\Delta x|,\ 0)\max(1-|\Delta y|,\ 0)\cdot\frac{1}{1+64\,|z_s-z_c|/z_
 
 マーチの内側です。
 
-```hlsl
-// Shaders/Volumetric.hlsl
-            const float coneCosine = dot(coneDirection, directionOuter.xyz);
-            const float coneT = saturate((coneCosine - directionOuter.w) /
-                                         max(colorInner.w - directionOuter.w, 1.0e-6));
-            const float cone = coneT * coneT * (3.0 - 2.0 * coneT);
-            const float attenuation = DistanceAttenuation(distanceToLight, positionRange.w);
-            const float phase = HenyeyGreenstein(dot(directionOuter.xyz, -rayDirection),
-                                                 medium.y);
-            incident += colorInner.rgb * (cone * attenuation * phase);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 291" src="/slides/code-nexus-renderer-volumetric-1/index.html" loading="lazy" title="1 つの光から届く光量を求めるコード"></iframe>
 
-```hlsl
-// Shaders/Volumetric.hlsl
-        scattering += transmittance * incident * (medium.x * stepLength);
-        transmittance *= exp(-medium.x * stepLength);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 125" src="/slides/code-nexus-renderer-volumetric-2/index.html" loading="lazy" title="散乱光と透過率をステップごとに更新するコード"></iframe>
 
 NightCrossing は、`scattering=0.055`、`anisotropy=0.62`、`stepCount=80`、`maxDistance=140` m を設定しています。`0.055 /m` は、灯台まで届かせたい 60 m 先で `$e^{-0.055\times 60}\approx 0.037$` になる値です。
 

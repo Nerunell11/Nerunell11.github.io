@@ -11,15 +11,6 @@ g_L=V\cos\theta,\quad g_R=V\sin\theta
 
 `$p$` はパン、`$V$` は音量、`$g_L,g_R$` は左右のゲインです。
 
-```cpp
-// Engine/Audio/Src/AudioMixer.cpp
-    void AudioMixer::UpdateGains(Voice& voice)
-    {
-        const f32 pan = Clamp(voice.pan, -1.0f, 1.0f);
-        const f32 angle = (pan + 1.0f) * (kPi * 0.25f);
-        voice.leftGain = std::cos(angle) * voice.volume;
-        voice.rightGain = std::sin(angle) * voice.volume;
-    }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 272" src="/slides/code-nexus-audio-mixer-dsp-1/index.html" loading="lazy" title="パンと音量から左右のゲインを決めるコード"></iframe>
 
 WAV は PCM 16/24 bit と IMA ADPCM を読めます。ローパス・ハイパスフィルタとフィードバックディレイは別クラスとしてありますが、ミキサ内で呼ぶ処理はまだなく、バスの階層もありません。Sandbox はミキサを使用します。

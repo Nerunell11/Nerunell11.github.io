@@ -13,17 +13,7 @@ CPU 側は、スレッドごとのバッファに区間 (名前、開始、終�
 
 出荷ビルド (`NX_BUILD_SHIPPING`) では、計測用のマクロが `((void)0)` に置き換わり、計測のコードごと消えます。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Profile/Profiler.h
-#if NX_BUILD_SHIPPING
-    #define NX_PROFILE_SCOPE(name) ((void)0)
-    #define NX_PROFILE_FUNCTION() ((void)0)
-    #define NX_PROFILE_FRAME_BEGIN() ((void)0)
-    #define NX_PROFILE_FRAME_END() ((void)0)
-#else
-    #define NX_PROFILE_SCOPE(name)                                                              \
-        ::nx::ProfileScope NX_PROFILE_CONCAT(nxProfileScope_, __LINE__)(name)
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 291" src="/slides/code-nexus-foundation-profiler-1/index.html" loading="lazy" title="出荷ビルドで計測マクロを消すコード"></iframe>
 
 フレームの長さは `BeginFrame` / `EndFrame` で記録し、直近のフレームの平均を取れます。フレームの長さがしきい値を超えると、そのフレームの番号を覚え、設定したコールバックを呼ぶスパイク検出もあります。
 
@@ -31,14 +21,7 @@ CPU 側は、スレッドごとのバッファに区間 (名前、開始、終�
 
 フレームごとの数値は、別の仕組み `StatCounter` で扱います。`NX_STAT_ADD` は足し込み、`NX_STAT_SET` は上書きで、どのスレッドからも呼べます。同じ名前を使う呼び出し箇所は、1 つのカウンタを共有して集計されます。フレームの終わりに `StatsEndFrame()` を呼ぶと、値が 128 フレーム分の履歴に確定され、平均・最大・最小を取れます。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Profile/Stats.h
-#define NX_STAT_COUNTER_REF(name)                                                           \
-    ([]() -> ::nx::StatCounter& {                                                           \
-        static ::nx::StatCounter& nxStatCounter = ::nx::FindOrCreateStatCounter(name);      \
-        return nxStatCounter;                                                               \
-    }())
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 234" src="/slides/code-nexus-foundation-profiler-2/index.html" loading="lazy" title="名前から統計カウンタへの参照を取るコード"></iframe>
 
 呼び出し箇所ごとに、カウンタへの参照を `static` に覚えます。初回以降の探索は、1 回のロードで済みます。カウンタは自分で登録するので、事前の準備は要りません。画面の Stats 欄は、この登録されたカウンタを列挙して並べたものです。
 

@@ -4,37 +4,11 @@ CVar (コンソール変数) は、実行中に確認・変更できる設定値
 
 CVar は、グローバルまたは `static` の変数として宣言します。宣言すると自分でレジストリに登録されるので、事前の準備は要りません。名前で探す `FindCVar` と、全部を列挙する `EnumerateCVars` があります。
 
-```cpp
-// Sandbox/Main.cpp
-static nx::CVar<bool> s_showBanner{"sandbox.showBanner", true, "Draw the demo banner text",
-                                   nx::CVarFlags::kNone};
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 125" src="/slides/code-nexus-foundation-cvar-1/index.html" loading="lazy" title="CVar をグローバルな変数として宣言するコード"></iframe>
 
 値の読み出し (`Get`) は、bool / i32 / f32 では relaxed の atomic ロードです。ロックなしで、ホットパスから読めます。変更と登録はメインスレッド専用です。`Set` は、読み取り専用なら `false` を返して何もしません。値が変わったときだけ、変更時のコールバックを呼びます。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Config/CVar.h
-bool Set(T newValue)
-{
-    if (IsReadOnly())
-    {
-        return false;
-    }
-
-    const T oldValue = Get();
-    if (Traits::Equal(oldValue, newValue))
-    {
-        return true;
-    }
-
-    Traits::Store(m_value, newValue);
-    if (m_onChange != nullptr)
-    {
-        m_onChange(*this);
-    }
-    return true;
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 519" src="/slides/code-nexus-foundation-cvar-2/index.html" loading="lazy" title="CVar の値を設定するコード"></iframe>
 
 文字列から値を変えるときの流れです。
 
@@ -52,18 +26,7 @@ flowchart TD
 
 文字列からの設定は、`SetFromString` が型ごとに構文解析して `Set` を呼びます。INI からの適用は、`[section]` の `key = value` を `section.key` という名前に直して探します。コマンドラインは、`-名前=値` の形の引数だけを拾います。
 
-```cpp
-// Engine/Foundation/Src/Config/CVar.cpp
-StringView  option(argument + 1);
-const usize equals = option.FindChar('=');
-if (equals == StringView::kNpos || equals == 0u)
-{
-    continue;
-}
-
-const StringView name  = option.Substr(0, equals);
-const StringView value = option.Substr(equals + 1u);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 310" src="/slides/code-nexus-foundation-cvar-3/index.html" loading="lazy" title="コマンドライン引数を名前と値に分けるコード"></iframe>
 
 どちらも、適用できた件数を返します。
 

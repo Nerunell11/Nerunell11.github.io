@@ -10,17 +10,7 @@ h = \sqrt{2}\min(\Delta x,\Delta y)+\max(\Delta x,\Delta y)-\min(\Delta x,\Delta
 
 `$h$` はゴールまでの推定費用、`$\Delta x,\Delta y$` は各軸のマス数の差です。コードの定数は平方根の近似値です。
 
-```cpp
-// Engine/AI/Src/GridPathfind.cpp
-        f32 OctileDistance(GridCoord a, GridCoord b)
-        {
-            const i32 dx = AbsI32(a.x - b.x);
-            const i32 dy = AbsI32(a.y - b.y);
-            const f32 minDistance = static_cast<f32>(MinI32(dx, dy));
-            const f32 maxDistance = static_cast<f32>(MaxI32(dx, dy));
-            return (kDiagonalCost * minDistance) + (maxDistance - minDistance);
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 700 / 291" src="/slides/code-nexus-ai-pathfinding-1/index.html" loading="lazy" title="ゴールまでの推定費用を求めるコード"></iframe>
 
 ### 経路の表現
 

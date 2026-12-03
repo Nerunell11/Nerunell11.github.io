@@ -13,22 +13,6 @@ flowchart TD
     D --> F["バインドポーズ"]
 ```
 
-```cpp
-// Engine/Animation/Src/Retarget.cpp
-            if (srcIndex >= 0 && static_cast<usize>(srcIndex) < sourcePose.Size())
-            {
-                // Matched: copy the source's local transform (identity retarget is exact).
-                outTargetPose[t] = sourcePose[static_cast<usize>(srcIndex)];
-            }
-            else if (t < target.bindPoseLocal.Size())
-            {
-                // Unmatched: keep the target's bind pose for this bone.
-                outTargetPose[t] = target.bindPoseLocal[t];
-            }
-            else
-            {
-                outTargetPose[t] = BoneTransform{};
-            }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 405" src="/slides/code-nexus-animation-retarget-1/index.html" loading="lazy" title="骨の対応を取って目標ポーズを作るコード"></iframe>
 
 Sandbox のキャラクターデモでも別のスケルトンへ適用しています。体格の違いに合わせた移動量の補正はソースのコメントで後回しとされており、現在はコピーのみです。

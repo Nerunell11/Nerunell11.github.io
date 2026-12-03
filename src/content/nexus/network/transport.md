@@ -36,34 +36,11 @@ classDiagram
 
 `s` は確認応答までにかかった時間の標本です。`var` の更新は `srtt` を更新する前の差を使います。`rto` は `max(resendDelaySeconds, timeoutSeconds / 2)` で頭打ちにし、実際の再送間隔は `max(resendDelaySeconds, rto)` です。
 
-```cpp
-// Engine/Network/Src/Transport/Transport.cpp
-        const f32 delta = sampleSeconds - m_smoothedRtt;
-        const f32 absDelta = (delta < 0.0f) ? -delta : delta;
-        m_smoothedRtt += delta * 0.125f;
-        m_rttVariance += (absDelta - m_rttVariance) * 0.25f;
-        m_resendTimeout = m_smoothedRtt + MaxF32(0.01f, m_rttVariance * 4.0f);
-        const f32 maxTimeout = MaxF32(m_config.resendDelaySeconds, m_config.timeoutSeconds * 0.5f);
-        if (m_resendTimeout > maxTimeout)
-        {
-            m_resendTimeout = maxTimeout;
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 329" src="/slides/code-nexus-network-transport-1/index.html" loading="lazy" title="再送のタイムアウトを更新するコード"></iframe>
 
 ### 設定
 
-```cpp
-// Engine/Network/Include/Nexus/Network/Transport.h
-    struct ConnectionConfig
-    {
-        u32 connectionId = 1;
-        u32 protocolVersion = 1;
-        u32 mtu = kDefaultTransportMtu;
-        f32 resendDelaySeconds = 0.08f;
-        f32 heartbeatSeconds = 0.10f;
-        f32 timeoutSeconds = 3.0f;
-    };
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 310" src="/slides/code-nexus-network-transport-2/index.html" loading="lazy" title="接続の設定を定義するコード"></iframe>
 
 接続の最初は `kConnecting` で、ハートビートの間隔ごとにハンドシェイクを送ります。受信が `timeoutSeconds` 途切れると `kDisconnected` になり、理由は `kTimeout` です。プロトコルのバージョンが合わないときは `kProtocolMismatch` で切れます。送るものがないときも、ハートビートの間隔でパケットを送って接続を保ちます。
 

@@ -24,23 +24,11 @@
 
 `Function` が本体を中に置けるかどうかは、コンパイル時に決まります。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Containers/Function.h
-template <typename Callable>
-static constexpr bool kFitsInline =
-    sizeof(Callable) <= kFunctionInlineCapacity &&
-    alignof(Callable) <= kInlineAlignment &&
-    (kInlineAlignment % alignof(Callable)) == 0;
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 234" src="/slides/code-nexus-foundation-math-containers-1/index.html" loading="lazy" title="Function が本体を中に置けるかを決めるコード"></iframe>
 
 `HandleAllocator` は、解放のたびに世代を進めます。コメントに書かれているとおり、8 ビットの世代は、同じスロットの解放が 256 回に達すると一周します。長く生きる、または入れ替わりの多い対象には、世代が 32 ビットの `Handle64` を使います。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Handle.h
-// 8-bit generations can wrap after 256 releases of the same slot.
-// Use Handle64 for long-lived or high-churn object domains.
-slot.generation = static_cast<u8>(slot.generation + 1u);
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 144" src="/slides/code-nexus-foundation-math-containers-2/index.html" loading="lazy" title="同じスロットの世代を 1 つ進めるコード"></iframe>
 
 ### 設計判断
 

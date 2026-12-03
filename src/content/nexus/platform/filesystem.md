@@ -23,14 +23,7 @@ flowchart TD
 
 相対パスの `..` を拒否するので、マウントしたフォルダの外へ抜けるパスは作れません。パスは UTF-8 で受け取り、OS へは UTF-16 に変換して渡します。
 
-```cpp
-// Engine/Platform/Src/Win32/Win32FileSystem.cpp
-        const char* relativePath = separator + 3;
-        if (ContainsParentSegment(relativePath))
-        {
-            return Result<void, FileError>::Err(FileError::kInvalidPath);
-        }
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 234" src="/slides/code-nexus-platform-filesystem-1/index.html" loading="lazy" title="親フォルダへの参照を拒否するコード"></iframe>
 
 読み書きは同期 I/O です。
 

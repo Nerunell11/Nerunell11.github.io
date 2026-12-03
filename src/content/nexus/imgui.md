@@ -13,19 +13,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/ImGui/Include/Nexus/ImGui/ImGuiBackend.h
-        Result<void, rhi::RHIError> Initialize(rhi::IDevice& device, rhi::Format colorFormat,
-                                               rhi::ShaderBlob vertexShader,
-                                               rhi::ShaderBlob pixelShader);
-        void Shutdown(rhi::IDevice& device);
-        void NewFrame(const Window& window, f32 deltaSeconds);
-        void Render(rhi::IDevice& device, rhi::ICommandList& cmd);
-
-        // Reports whether a Japanese font was merged into the default ImGui font atlas.
-        // When false, the backend remains usable but only the ASCII fallback is guaranteed.
-        bool HasJapaneseGlyphs() const { return m_hasJapaneseGlyphs; }
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 329" src="/slides/code-nexus-imgui-1/index.html" loading="lazy" title="ImGui バックエンドの公開関数を宣言するコード"></iframe>
 
 <figure>
   <img src="/images/works/nexus/sandbox-overlay.webp" alt="Sandbox の Controls と Performance パネル" loading="lazy" />

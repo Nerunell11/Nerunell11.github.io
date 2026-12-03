@@ -11,16 +11,7 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Tools/Cook/Main.cpp
-    void PrintUsage(FILE* stream)
-    {
-        std::fprintf(stream,
-                     "Usage: NexusCook --input <dir> --output <file.nxpak> "
-                     "[--manifest <file.json>] [--force] [--compress] [--verbose] "
-                     "[--mips] [--texture-format <rgba8|bc1|bc3|bc5>]\n");
-    }
-```
+<iframe class="code-step" style="aspect-ratio: 740 / 220" src="/slides/code-nexus-tools-nexus-cook-1/index.html" loading="lazy" title="NexusCook の使い方を表示するコード"></iframe>
 
 ### 実行結果
 

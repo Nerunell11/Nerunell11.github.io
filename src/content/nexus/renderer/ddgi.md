@@ -57,31 +57,11 @@ w = t_x t_y t_z \cdot v^{\max(s/16,\ 1)}
 
 補間の中心部です。
 
-```hlsl
-// Shaders/DdgiCommon.hlsli
-        float visibility = 1.0;
-        if (distanceToProbe > moments.x)
-        {
-            const float variance = max(moments.y - moments.x * moments.x, 1.0e-4);
-            const float difference = distanceToProbe - moments.x;
-            visibility = variance / (variance + difference * difference);
-            visibility = pow(saturate(visibility), max(visibilitySharpness / 16.0, 1.0));
-        }
-
-        const float3 trilinear = lerp(1.0 - alpha, alpha, float3(bit));
-        const float weight = max(trilinear.x * trilinear.y * trilinear.z * visibility,
-                                 1.0e-6);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 367" src="/slides/code-nexus-renderer-ddgi-1/index.html" loading="lazy" title="プローブの補間の重みを求めるコード"></iframe>
 
 前フレームの値との混ぜ込みは、`CSUpdate` にあります。
 
-```hlsl
-// Shaders/Ddgi.hlsl
-        const float hysteresis = gPush.phase == 0u ? 0.0 :
-                                                      saturate(DdgiLoadHysteresis(parameters));
-        gStorageTextures[gPush.irradianceTextureIndex][atlasTexel] =
-            float4(lerp(current, previous, hysteresis), 1.0);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 163" src="/slides/code-nexus-renderer-ddgi-2/index.html" loading="lazy" title="前フレームの値と混ぜて書き込むコード"></iframe>
 
 既定の設定は、1 プローブあたり 128 本 (上限 256)、間隔 (1.6, 1.4, 1.6) です。
 

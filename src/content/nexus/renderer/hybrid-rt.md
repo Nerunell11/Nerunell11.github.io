@@ -61,18 +61,7 @@ r = \text{clamp}\!\left(\left\lceil \frac{\min(t_{\text{hit}},\ 4D)\,\tan\theta 
 
 太陽の影のレイです。最初に当たったところで探索を打ち切ります。
 
-```hlsl
-// Shaders/HybridSunShadow.hlsl
-    RayQuery<RAY_FLAG_FORCE_OPAQUE | RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH> query;
-    query.TraceRayInline(gAccelStructs[NonUniformResourceIndex(f.tlasIndex)],
-                         RAY_FLAG_FORCE_OPAQUE | RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH,
-                         kPtMaskShadowCaster, ray);
-    while (query.Proceed()) {}
-    const bool occluded = query.CommittedStatus() == COMMITTED_TRIANGLE_HIT;
-    // A miss has no blocker and therefore no penumbra to blur. Keeping its distance at zero
-    // also prevents fully lit regions from paying the maximum spatial kernel cost.
-    const float hitDistance = occluded ? query.CommittedRayT() : 0.0;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 310" src="/slides/code-nexus-renderer-hybrid-rt-1/index.html" loading="lazy" title="太陽の影のレイを撃つコード"></iframe>
 
 太陽の影を 3 段で比べた画像です。上からシャドウマップ、RT、パストレースです。
 

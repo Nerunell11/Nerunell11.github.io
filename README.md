@@ -24,8 +24,9 @@ src/
 public/                  そのまま配信されるファイル
 └─ images/works/         作品のスクリーンショット置き場
 
-slides/                  コードの段階表示と発表用スライド（Slidev。独立した npm プロジェクト）
-└─ decks/<名前>.md       1ファイル = 1デッキ。code- で始まるものだけサイトに載る
+slides/                  本文に埋め込むコードと発表用スライド（Slidev。独立した npm プロジェクト）
+├─ decks/code-*.md       本文のコード 1 つ = 1デッキ。サイトに載るのはこれだけ
+└─ scripts/code-decks.mjs  コードブロックをデッキにする・大きさを揃える
 ```
 
 ## ローカルで動かす
@@ -80,19 +81,22 @@ links:
 
 `public/images/works/` に置いて、Markdown からは `/images/works/ファイル名` で参照します。本文中なら `![説明](/images/works/shot1.png)` でそのまま貼れます。
 
-## コードの段階表示を足す
+## コードを載せる
 
-変更前と変更後のコードを、ボタンで切り替えて見せる埋め込みです。Slidev の Magic Move で作ります。`slides/` はサイト本体とは別の npm プロジェクトです。
+本文のコードは、Slidev でビルドした埋め込みで見せます。下の「← 1 / 4 →」で段階を送ると、注目する行と説明が切り替わります。`slides/` はサイト本体とは別の npm プロジェクトです。図（mermaid）・数式・実行結果（`text`）は、本文にそのまま書きます。
 
-使うのは「直す前と後」を見せたいコードだけにします。図・表・ふつうのコードは本文にそのまま書きます（1 箇所ごとに約 2MB 増え、読む人の操作も要るため）。
+1. 本文に、ふつうのコードブロック（`cpp` / `hlsl` / `csharp` / `cmake`）として書きます。
+2. `node slides/scripts/code-decks.mjs convert src/content/works/<名前>.md` を実行します。コードブロックが 1 つずつ `slides/decks/code-<ページ>-<番号>.md` になり、本文側は `<iframe class="code-step">` に置き換わります。
+3. デッキを開き、コードブロックの開始行に段階を書きます（例: ````cpp {all|4-5|11-12}````。1 段階目は `all`、行番号はブロック内の 1 始まり）。その下に `<StepBar :notes="['全体の説明', '4-5 行目の説明', '11-12 行目の説明']" />` を書きます。説明の数は段階の数と同じにします。5 行以下の短いコードは、段階なしのままで構いません。
+4. `node slides/scripts/code-decks.mjs resize src/content/works/<名前>.md` を実行します。デッキと iframe の大きさを中身から計算し直し、段階と説明の数のずれも検査します。**大きさ（`canvasWidth` / `aspectRatio` / iframe の `aspect-ratio`）は手で書きません。**
+5. iframe の `title` を、何のコードか分かる文言にします。
+6. 確認は、初回だけ `cd slides` して `npm install`、そのあとルートで `npm run slides:build` と `npm run dev` です。1 本だけ見たいときは `slides/` で `npx slidev decks/<デッキ名>.md`（http://localhost:3030）。ビルド結果は `public/slides/` に出ます（git には入りません）。
 
-1. `slides/decks/code-<名前>.md` を置きます（`code-job-freelist.md` を写すのが早いです）。サイトにビルドされるのは `code-` で始まるデッキだけです。
-2. 初回だけ `cd slides` して `npm install` します。
-3. 編集中は `slides/` で `npx slidev decks/code-<名前>.md` を実行し、http://localhost:3030 で確認します。
-4. 本文の置きたい位置に `<iframe class="code-step" src="/slides/code-<名前>/index.html" loading="lazy" title="何のコードか"></iframe>` と書きます。
-5. サイトで見るには、ルートで `npm run slides:build` のあと `npm run dev` します。ビルド結果は `public/slides/code-<名前>/` に出ます（git には入りません）。
+コードを直すときは、デッキ（`slides/decks/code-*.md`）のほうを直し、行数が変わったら `resize` を実行します。
 
-枠の縦横比は、デッキの headmatter の `aspectRatio` と `src/styles/prose.css` の `.prose iframe.code-step` で揃えます。headmatter の `routerMode: hash` は消さないでください（GitHub Pages で再読み込みが 404 になります）。
+変更前と変更後を切り替えて見せたいコードは、Magic Move で作ります。`slides/decks/code-job-freelist.md` が見本で、このデッキだけは大きさを手で決めています（`resize` の対象外）。
+
+配色は Visual Studio 系の Dark+ です。本文は `astro.config.mjs` の `shikiConfig`、デッキは `slides/decks/setup/shiki.ts` で指定しています。headmatter の `routerMode: hash` は消さないでください（GitHub Pages で再読み込みが 404 になります）。
 
 `code-` で始まらないデッキ（作品ごとの要約スライド）は手元の発表用で、サイトには出ません。本文とは同期していないので、使う前に内容を見直してください。
 

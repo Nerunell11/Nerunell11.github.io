@@ -16,24 +16,11 @@ flowchart TD
 
 登録は、型の外側に 1 行書きます。たとえば `LocalTransform` は次のとおりです。
 
-```cpp
-// Engine/Scene/Include/Nexus/Scene/SceneSerializer.h
-NX_REFLECT(nx::LocalTransform, position, rotation, scale)
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 106" src="/slides/code-nexus-foundation-reflection-1/index.html" loading="lazy" title="LocalTransform を登録する 1 行のコード"></iframe>
 
 `TypeInfo` は、型の名前、サイズ、アラインメント、フィールドの配列を持ちます。フィールドは、名前、種類 (`FieldKind`)、構造体の先頭からのオフセットを持ちます。
 
-```cpp
-// Engine/Foundation/Include/Nexus/Foundation/Reflect/TypeInfo.h
-struct FieldInfo
-{
-    const char*     name       = nullptr;
-    StringId        nameId     = StringId::kInvalid;
-    FieldKind       kind       = FieldKind::kBool;
-    usize           offset     = 0;
-    const TypeInfo* structType = nullptr;
-};
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 291" src="/slides/code-nexus-foundation-reflection-2/index.html" loading="lazy" title="フィールド 1 つ分の情報を持つ FieldInfo の定義"></iframe>
 
 ### 実装
 

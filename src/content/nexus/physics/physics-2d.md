@@ -10,13 +10,6 @@ v'=(v+(gs+Fm^{-1})\Delta t)\max(0,1-c\Delta t)
 
 `$v$` は速度、`$g$` は重力、`$s$` は重力スケール、`$F$` は力、`$m^{-1}$` は逆質量、`$c$` はダンピング、`$\Delta t$` は時間刻みです。
 
-```cpp
-// Engine/Physics/Src/PhysicsWorld2D.cpp
-                body.def.linearVelocity += (gravity * body.def.gravityScale + body.force * body.invMass) * dt;
-                body.def.angularVelocity += body.torque * body.invInertia * dt;
-                body.def.linearVelocity *= Max(0.0f, 1.0f - body.def.linearDamping * dt);
-                body.force = Vec2::kZero;
-                body.torque = 0.0f;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 234" src="/slides/code-nexus-physics-physics-2d-1/index.html" loading="lazy" title="剛体の速度を更新するコード"></iframe>
 
 密度、摩擦、反発、トリガー、衝突カテゴリとマスクを設定でき、接触の開始・終了をイベントで受け取れます。レイキャストもあります。速度と位置の反復回数の既定値はそれぞれ 8 回と 3 回です。Sandbox の物理デモでは固定ステップで 10 回と 6 回を指定しています。

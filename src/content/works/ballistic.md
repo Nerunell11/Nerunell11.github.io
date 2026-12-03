@@ -44,29 +44,7 @@ ULT は、キャラクターの定義が持つ ULT のデータを、キャラ�
 
 発動してよい状態かを確かめている部分です。操作しているのが自分の端末か、倒れていないか、ゴール演出中でないかを見てから実行します。
 
-```csharp
-// Assets/Scripts/UltimateController.cs
-public bool TryActivate()
-{
-    if (!CharacterNetSync.IsControlledHere(gameObject))
-        return false;
-
-    UltimateAction ultimate = Ultimate;
-    if (ultimate == null)
-        return false;
-
-    if (_health != null && _health.IsDead)
-        return false;
-
-    if (_gameManager != null && _gameManager.IsGameplayLocked)
-        return false;
-
-    if (ultimate.TryHandlePress(_shot))
-        return true;
-
-    // ...
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 519" src="/slides/code-ballistic-try-activate/index.html" loading="lazy" title="ULT を発動してよい状態かを確かめるコード"></iframe>
 
 ## 担当2：ネットワーク
 
@@ -88,31 +66,7 @@ classDiagram
 
 全員が準備完了したら、ホストが試合のシーンを読み込みます。
 
-```csharp
-// Assets/Scripts/Online/OnlineSessionManager.cs
-public bool CanStartMatch()
-{
-    return IsHost && CurrentSession.Players.Count >= 2 &&
-           CurrentSession.Players.All(IsReady);
-}
-
-public void StartMatch()
-{
-    // ...
-    if (_matchStarted || !CanStartMatch())
-        return;
-
-    if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer)
-    {
-        ReportError("NetworkManager が Host として起動していません。", null);
-        return;
-    }
-
-    _matchStarted = true;
-    NetworkManager.Singleton.SceneManager.LoadScene(SceneNames.Game, LoadSceneMode.Single);
-    // ...
-}
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 557" src="/slides/code-ballistic-start-match/index.html" loading="lazy" title="全員が準備完了したら試合シーンを読み込むコード"></iframe>
 
 ## 判断と振り返り
 

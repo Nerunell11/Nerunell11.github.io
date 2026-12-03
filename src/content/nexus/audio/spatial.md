@@ -10,16 +10,7 @@ V=\operatorname{clamp}\left(\frac{d_{\max}-d}{d_{\max}-d_{\min}},0,1\right)
 
 `$d$` は距離、`$d_{\min},d_{\max}$` は設定距離、`$V$` は音量です。最大距離が最小距離以下の場合は外側を 0 とします。
 
-```cpp
-// Engine/Audio/Src/Spatial3D.cpp
-                if (atten.maxDistance <= minDistance)
-                {
-                    return 0.0f;
-                }
-
-                const f32 volume = (atten.maxDistance - distance) / (atten.maxDistance - minDistance);
-                return Saturate(volume);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 272" src="/slides/code-nexus-audio-spatial-1/index.html" loading="lazy" title="距離から音量の減衰を求めるコード"></iframe>
 
 パンは音源方向と聞き手の右方向の内積から求めます。残響ゾーンは優先度を比べ、同じ優先度ならブレンド量が大きいものを選びます。
 

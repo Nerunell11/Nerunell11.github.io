@@ -13,18 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Engine/Scripting/Include/Nexus/Scripting/PythonHost.h
-        // Executes a code string in the shared __main__ namespace (so functions/variables it
-        // defines persist for later Eval/Call). Returns false and records LastError on a Python
-        // exception.
-        bool Exec(const char* code);
-
-        // Evaluates an expression from __main__ globals to an integer / double.
-        bool EvalI64(const char* expression, i64& out);
-        bool EvalF64(const char* expression, f64& out);
-
-        // Calls __main__.<funcName>(intArg, doubleArg) and returns its integer result. The
-        // function must have been defined by a prior Exec.
-        bool CallI64(const char* funcName, i64 intArg, f64 doubleArg, i64& out);
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 367" src="/slides/code-nexus-scripting-python-1/index.html" loading="lazy" title="Python ホストの実行と評価の関数を宣言するコード"></iframe>

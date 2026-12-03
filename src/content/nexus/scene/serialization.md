@@ -18,24 +18,7 @@ flowchart TD
 
 書き出しは、登録済みコンポーネントを順に調べ、エンティティが持っているものだけをリフレクションの情報で書きます。
 
-```cpp
-// Engine/Scene/Src/SceneSerializer.cpp
-const Parent* parent = world.Get<Parent>(entity);
-const i64 parentOrdinal = (parent != nullptr && world.IsAlive(parent->value))
-                              ? FindOrdinal(entities, parent->value)
-                              : -1;
-writer.Key("parent");
-writer.Number(parentOrdinal);
-
-writer.Key("components");
-writer.BeginObject();
-for (const detail::SceneComponentEntry& component : Registry())
-{
-    // ...
-    writer.Key(component.name);
-    JsonWriteObject(writer, componentData, *component.typeInfo);
-}
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 372" src="/slides/code-nexus-scene-serialization-1/index.html" loading="lazy" title="Engine/Scene/Src/SceneSerializer.cpp のコード"></iframe>
 
 読み込みでは、JSON にある名前が登録されていなければ、警告を出して読み飛ばします (`Skipping unknown scene component`)。親の番号が範囲外のときも検査しています。
 

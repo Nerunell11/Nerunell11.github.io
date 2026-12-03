@@ -13,18 +13,4 @@ flowchart TD
 
 ### 実装
 
-```cpp
-// Editor/Include/NexusEditor/EditorCoreAbi.h
-enum NxEditorCommand
-{
-    NxEditorCommand_NewScene     = 0,
-    NxEditorCommand_AddEntity    = 1,
-    NxEditorCommand_DeleteEntity = 2,
-    NxEditorCommand_SaveScene    = 3,
-    NxEditorCommand_LoadScene    = 4,
-    NxEditorCommand_Undo         = 5,
-    NxEditorCommand_Redo         = 6,
-    NxEditorCommand_Play         = 7,
-    NxEditorCommand_Stop         = 8
-};
-```
+<iframe class="code-step" style="aspect-ratio: 680 / 315" src="/slides/code-nexus-editor-c-abi-1/index.html" loading="lazy" title="エディタのコマンドを C の列挙で定義するコード"></iframe>

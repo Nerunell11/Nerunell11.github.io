@@ -10,23 +10,7 @@ p_{\text{結果}}=p_{\text{基礎}}+t(p_{\text{加算}}-p_{\text{基準}})
 
 `$p$` は各ポーズの移動、`$t$` は 0〜1 に制限した重みです。
 
-```cpp
-// Engine/Animation/Src/PoseBlend.cpp
-            const Vec3 translationDelta =
-                (additiveTransform.translation - referenceTransform.translation) * t;
-            const Quat rotationDelta =
-                Normalize(Inverse(referenceTransform.rotation) * additiveTransform.rotation);
-            const Quat weightedRotationDelta = Slerp(Quat::kIdentity, rotationDelta, t);
-            const Vec3 scaleDelta =
-                Lerp(Vec3::kOne, SafeScaleRatio(additiveTransform.scale,
-                                                referenceTransform.scale),
-                     t);
-
-            BoneTransform result;
-            result.translation = baseTransform.translation + translationDelta;
-            result.rotation = Normalize(baseTransform.rotation * weightedRotationDelta);
-            result.scale = baseTransform.scale * scaleDelta;
-```
+<iframe class="code-step" style="aspect-ratio: 780 / 405" src="/slides/code-nexus-animation-pose-blend-1/index.html" loading="lazy" title="加算ポーズを基準ポーズとの差分で重ねるコード"></iframe>
 
 ### マスク
 
