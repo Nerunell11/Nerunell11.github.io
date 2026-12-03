@@ -24,8 +24,8 @@ src/
 public/                  そのまま配信されるファイル
 └─ images/works/         作品のスクリーンショット置き場
 
-slides/                  技術解説スライド（Slidev。独立した npm プロジェクト）
-└─ decks/<名前>.md       1ファイル = 1デッキ
+slides/                  コードの段階表示と発表用スライド（Slidev。独立した npm プロジェクト）
+└─ decks/<名前>.md       1ファイル = 1デッキ。code- で始まるものだけサイトに載る
 ```
 
 ## ローカルで動かす
@@ -80,17 +80,21 @@ links:
 
 `public/images/works/` に置いて、Markdown からは `/images/works/ファイル名` で参照します。本文中なら `![説明](/images/works/shot1.png)` でそのまま貼れます。
 
-## 技術解説スライドを足す
+## コードの段階表示を足す
 
-スライドは Slidev で作ります。`slides/` はサイト本体とは別の npm プロジェクトです。
+変更前と変更後のコードを、ボタンで切り替えて見せる埋め込みです。Slidev の Magic Move で作ります。`slides/` はサイト本体とは別の npm プロジェクトです。
 
-1. `slides/decks/<名前>.md` を置きます（`_template.md` を写すのが早いです。`_` で始まるファイルはビルドされません）。
+使うのは「直す前と後」を見せたいコードだけにします。図・表・ふつうのコードは本文にそのまま書きます（1 箇所ごとに約 2MB 増え、読む人の操作も要るため）。
+
+1. `slides/decks/code-<名前>.md` を置きます（`code-job-freelist.md` を写すのが早いです）。サイトにビルドされるのは `code-` で始まるデッキだけです。
 2. 初回だけ `cd slides` して `npm install` します。
-3. 編集中は `slides/` で `npx slidev decks/<名前>.md` を実行し、http://localhost:3030 で確認します。
-4. 作品または Nexus 解説の frontmatter に `slides: <名前>` と書くと、本文の上に埋め込まれます。
-5. サイトで見るには、ルートで `npm run slides:build` のあと `npm run dev` します。ビルド結果は `public/slides/<名前>/` に出ます（git には入りません）。
+3. 編集中は `slides/` で `npx slidev decks/code-<名前>.md` を実行し、http://localhost:3030 で確認します。
+4. 本文の置きたい位置に `<iframe class="code-step" src="/slides/code-<名前>/index.html" loading="lazy" title="何のコードか"></iframe>` と書きます。
+5. サイトで見るには、ルートで `npm run slides:build` のあと `npm run dev` します。ビルド結果は `public/slides/code-<名前>/` に出ます（git には入りません）。
 
-画像は `/images/works/...` の形で参照します。headmatter の `routerMode: hash` は消さないでください（GitHub Pages で再読み込みが 404 になります）。
+枠の縦横比は、デッキの headmatter の `aspectRatio` と `src/styles/prose.css` の `.prose iframe.code-step` で揃えます。headmatter の `routerMode: hash` は消さないでください（GitHub Pages で再読み込みが 404 になります）。
+
+`code-` で始まらないデッキ（作品ごとの要約スライド）は手元の発表用で、サイトには出ません。本文とは同期していないので、使う前に内容を見直してください。
 
 ## 文章・スキルを編集する
 
