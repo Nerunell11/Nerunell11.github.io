@@ -253,3 +253,14 @@
 .prose figcaption { margin-top: 0.7em; font-size: 0.82rem; line-height: 1.7; color: var(--text-faint); }
 .prose .katex-display { margin: 1.6em 0; padding: 14px 12px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sink); }
 .prose .katex { color: var(--text); font-size: 1.05em; }
+
+/* Slidev でビルドしたコードの段階表示 (public/slides/code-*) */
+.prose iframe.code-step {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  margin: 2em 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-sink);
+}
