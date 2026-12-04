@@ -13,4 +13,4 @@ flowchart TD
 
 <iframe class="code-step" style="aspect-ratio: 700 / 272" src="/slides/code-nexus-audio-wasapi-1/index.html" loading="lazy" title="WASAPI の共有ストリームを初期化するコード"></iframe>
 
-ADR 004 はミキサの自作と WASAPI の直接利用を方針としています。miniaudio のようなライブラリは使っていません。Sandbox でミキサとデバイスを初期化しています。
+ミキサの自作と WASAPI の直接利用を方針としています。miniaudio のようなライブラリは使っていません。Sandbox でミキサとデバイスを初期化しています。

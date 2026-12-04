@@ -1,6 +1,6 @@
-基準画像を作るためのパストレーサーです。光の経路を 1 画素ずつ追う方式で、ほかの描画手法の見た目を比べる「正解」に使います。ハードウェア RT はインラインの RayQuery だけにして、専用のパイプラインやシェーダーバインディングテーブルは持ちません (ADR 031)。ノイズ除去は自作の SVGF に加えて、DLSS Ray Reconstruction と FSR Ray Regeneration を使えます。
+基準画像を作るためのパストレーサーです。光の経路を 1 画素ずつ追う方式で、ほかの描画手法の見た目を比べる「正解」に使います。ハードウェア RT はインラインの RayQuery だけにして、専用のパイプラインやシェーダーバインディングテーブルは持ちません。ノイズ除去は自作の SVGF に加えて、DLSS Ray Reconstruction と FSR Ray Regeneration を使えます。
 
-現在は β 機能として凍結していて、既定の描画はハイブリッドです (ADR 033)。DLSS Ray Reconstruction は RTX の実機で一度も動かしていません。FSR Ray Regeneration は、この場面では SVGF より壁のまだらが約 2 倍でした。
+現在は β 機能として凍結していて、既定の描画はハイブリッドです。DLSS Ray Reconstruction は RTX の実機で一度も動かしていません。FSR Ray Regeneration は、この場面では SVGF より壁のまだらが約 2 倍でした。
 
 ### 仕組み
 
@@ -13,7 +13,7 @@ flowchart TD
     C --> D["デノイザー<br/>SVGF / DLSS RR / FSR RR"]
 ```
 
-間接光用の ReSTIR GI (`GiInitial` / `GiTemporal` / `GiSpatial`) も、同じ形のパスです。図は直接光の流れ (ADR 031 4.1) を示しています。
+間接光用の ReSTIR GI (`GiInitial` / `GiTemporal` / `GiSpatial`) も、同じ形のパスです。図は直接光の流れを示しています。
 
 実装は段階を踏んで足してあり、先の段階を比較基準として残しています。順に、基準パストレーサー (Next Event Estimation + Multiple Importance Sampling)、Reservoir Importance Sampling (RIS)、ReSTIR DI、ReSTIR GI です。
 
@@ -69,7 +69,7 @@ w = k(x)\,k(y)\cdot \exp\!\left(-\frac{|z_c-z_s|}{\sigma_z\, z_c\, 2^i}\right)\c
 - **インライン RayQuery のみ。** 既存のコンピュートとバインドレスの資源モデルにそのまま載り、レイ生成後の ReSTIR とノイズ除去までコンピュート内で完結します。専用パイプラインと SBT を併設して、2 つの実行・バインドモデルを保守する利点はありませんでした。
 - **ソフトウェア BVH 経路は後回し。** WARP が DXR 1.1 の RayQuery をそのまま実行できるため、GPU のない CI でもハードウェア経路そのものを検証できます。`PathTracer::Initialize` は RayQuery 非対応のデバイスで `kUnsupported` を返し、アプリはラスタ描画のまま続けます。
 - **履歴はフィルタ前の結果にする。** SVGF の「à-trous 1 回目の出力を履歴へ戻す」方式では、ぼかした画像を毎フレーム履歴へ戻すため陰影の勾配が次第になまり、静止 16 → 64 フレームで誤差が増えました (0.24 → 0.27)。フィルタ前の結果を履歴にすると 0.21 → 0.19 と下がりました。
-- **PT は NVIDIA 限定にしない。** ADR 033 によると、既定の描画はどの環境でもハイブリッドかラスタで、PT はオプトインです。RayQuery 対応の GPU と WARP では、SVGF で動きます。
+- **PT は NVIDIA 限定にしない。** 既定の描画はどの環境でもハイブリッドかラスタで、PT はオプトインです。RayQuery 対応の GPU と WARP では、SVGF で動きます。
 
 ### 限界
 
@@ -78,4 +78,4 @@ w = k(x)\,k(y)\cdot \exp\!\left(-\frac{|z_c-z_s|}{\sigma_z\, z_c\, 2^i}\right)\c
 - FSR Ray Regeneration は spp を上げても良くならず、この場面では SVGF より壁のまだらが約 2 倍です。AMD Radeon RX 9000 シリーズの DX12 のみ対応です。
 - スキンメッシュは、トレースされません。
 - RayQuery 非対応のデバイスでは使えません。
-- 自作デノイザーは、ADR 031 の記録で 5.2 ms (RX 9070、1080p) です。一般的な SVGF (1〜2 ms) より重く、最適化の余地があります。à-trous の共有メモリ化や、半解像度の分散推定が案として挙がっています。
+- 自作デノイザーは、記録で 5.2 ms (RX 9070、1080p) です。一般的な SVGF (1〜2 ms) より重く、最適化の余地があります。à-trous の共有メモリ化や、半解像度の分散推定が案として挙がっています。

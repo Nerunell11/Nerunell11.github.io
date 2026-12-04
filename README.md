@@ -83,7 +83,7 @@ links:
 
 ## コードを載せる
 
-本文のコードは、Slidev でビルドした埋め込みで見せます。下の「← 1 / 4 →」で段階を送ると、注目する行と説明が切り替わります。`slides/` はサイト本体とは別の npm プロジェクトです。図（mermaid）・数式・実行結果（`text`）は、本文にそのまま書きます。
+本文のコードは、Slidev でビルドした埋め込みで見せます。コード上部の「← 1 / 4 →」で段階を送ると、注目する行と説明が切り替わります。`slides/` はサイト本体とは別の npm プロジェクトです。図（mermaid）・数式・実行結果（`text`）は、本文にそのまま書きます。
 
 1. 本文に、ふつうのコードブロック（`cpp` / `hlsl` / `csharp` / `cmake`）として書きます。
 2. `node slides/scripts/code-decks.mjs convert src/content/works/<名前>.md` を実行します。コードブロックが 1 つずつ `slides/decks/code-<ページ>-<番号>.md` になり、本文側は `<iframe class="code-step">` に置き換わります。

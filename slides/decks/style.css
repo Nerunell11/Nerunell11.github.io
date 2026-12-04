@@ -105,7 +105,8 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: auto;
+  /* コードの上に置く (md では末尾に書いたまま、flex の order で先頭へ) */
+  order: -1;
 }
 
 .code-step .step-bar .step-button {
@@ -128,6 +129,8 @@
 }
 
 .code-step .step-note {
+  flex: 1;
+  min-width: 0;
   font-size: 0.95rem;
   color: #f5f5f5;
 }
