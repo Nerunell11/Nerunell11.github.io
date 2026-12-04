@@ -244,7 +244,7 @@ export const ARCHITECTURE: MapRow[] = [
       {
         id: 'thirdparty',
         name: 'OS / SDK',
-        label: '自作しないもの',
+        label: '外部依存',
         span: 1,
         blocks: ['Win32', 'Direct3D 12', 'Vulkan', 'DXC', 'WASAPI', 'Dear ImGui', '.NET', 'Python', 'DLSS / FSR'].map((l) => b(l)),
       },
