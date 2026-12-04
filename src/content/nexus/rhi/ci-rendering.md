@@ -1,4 +1,4 @@
-CI は DirectX 12 と Vulkan の両方で、実際に描画して画素を確かめます (ADR 018)。GPU のないランナーでは、DirectX 12 は WARP、Vulkan は Mesa の lavapipe というソフトウェアの実装を使います。
+CI は DirectX 12 と Vulkan の両方で、実際に描画して画素を確かめます。GPU のないランナーでは、DirectX 12 は WARP、Vulkan は Mesa の lavapipe というソフトウェアの実装を使います。
 
 ### 仕組み
 

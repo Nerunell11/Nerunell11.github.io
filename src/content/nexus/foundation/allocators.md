@@ -33,7 +33,7 @@ f = \lfloor \log_2 s \rfloor, \qquad k = \left\lfloor \frac{s - 2^{f}}{2^{f}/32}
 
 確保量はカテゴリ別に集計できます。`TrackingAllocator` は内側のアロケータを包み、確保のたびに `MemoryTracker` のカテゴリへ報告します。カテゴリごとに現在値とピーク、確保回数を持ち、予算を超えたものを検出します。カテゴリは最大 64 個です。
 
-メモリの増加を見逃した経験があります。ジョブの状態を解放しない不具合が、NexusDefense で毎秒 245 MB のメモリ増加として見つかりました (ADR 021)。その調査では、`AllocatorStats::totalAllocatedBytes` が累計で、`Free` では減らないことも確認しています。現在の使用量として読むと、常に右肩上がりに見えます。
+メモリの増加を見逃した経験があります。ジョブの状態を解放しない不具合が、NexusDefense で毎秒 245 MB のメモリ増加として見つかりました。その調査では、`AllocatorStats::totalAllocatedBytes` が累計で、`Free` では減らないことも確認しています。現在の使用量として読むと、常に右肩上がりに見えます。
 
 ### 限界
 

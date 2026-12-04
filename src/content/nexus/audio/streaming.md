@@ -13,4 +13,4 @@ flowchart TD
 
 <iframe class="code-step" style="aspect-ratio: 700 / 367" src="/slides/code-nexus-audio-streaming-1/index.html" loading="lazy" title="先読みが追いつかないときの処理のコード"></iframe>
 
-実装があるのは WAV だけです。Vorbis や Opus のような圧縮コーデックは、追加する前に ADR 004 の方針を見直すと決めています。
+実装があるのは WAV だけです。Vorbis や Opus のような圧縮コーデックは、追加する前に 方針を見直すと決めています。

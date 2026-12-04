@@ -1,4 +1,4 @@
-PNG、JPEG、EXR を読みます。JPEG はベースラインのみで、プログレッシブ形式には対応していません（ADR 010）。EXR は、PIZ と DWAA / DWAB の圧縮を展開できます。クッカーの対象は PNG と JPEG で、EXR は入っていません。
+PNG、JPEG、EXR を読みます。JPEG はベースラインのみで、プログレッシブ形式には対応していません。EXR は、PIZ と DWAA / DWAB の圧縮を展開できます。クッカーの対象は PNG と JPEG で、EXR は入っていません。
 
 ### 仕組み
 
